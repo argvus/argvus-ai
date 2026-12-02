@@ -132,6 +132,13 @@ class Launcher(unittest.TestCase):
         self.env["TERMINAL_STATUS"] = "2"
         self.assertEqual(self.run_helper("menu").returncode, 1)
 
+    def test_tui_menu_forwards_the_interface_and_candidate_ids(self):
+        self.stub("codex")
+        self.assertEqual(self.run_helper("menu", "--tui").returncode, 0)
+        self.assertEqual((self.root / "log").read_text().splitlines(), [
+            "ai-agents", "--tui", "--selector", "codex", "claude",
+        ])
+
     def test_invalid(self):
         self.assertEqual(self.run_helper("launch", "bad; touch injected").returncode, 2)
         self.assertEqual(self.run_helper("unknown").returncode, 2)

@@ -44,3 +44,10 @@ Periksa dengan `argvus-ai list`; jalankan `argvus-ai launch gemini` atau pilih d
 Pemilih GTK menampilkan agen dalam kisi. Gunakan tombol panah untuk berpindah, `/` untuk mencari nama, deskripsi, atau kata kunci dalam bahasa aktif, `Enter` untuk menjalankan, dan `Esc` untuk menutup.
 
 Klik ikon papan klip atau agen AI di bilah tugas untuk membuka panel. Klik ikon yang sama lagi untuk menutupnya.
+
+### TUI
+
+```sh
+argvus ai-agents --tui
+argvus-ai uninstall --tui
+```

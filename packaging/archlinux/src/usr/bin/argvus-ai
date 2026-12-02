@@ -166,27 +166,43 @@ case "${1:-menu}" in
   list) [ "$#" -eq 1 ] || exit 2; list ;;
   uninstall)
     [ "$#" -le 2 ] || exit 2
-    if [ "$#" -eq 2 ]; then uninstall_agent "$2"; exit $?; fi
-    export ARGVUS_AI_GRAPHICAL=1
+    interface=
+    case "${2:-}" in
+      --tui|--gui) interface=$2 ;;
+      *) if [ "$#" -eq 2 ]; then uninstall_agent "$2"; exit $?; fi ;;
+    esac
+    ARGVUS_AI_GRAPHICAL=1
+    [ "$interface" != --tui ] || ARGVUS_AI_GRAPHICAL=0
+    export ARGVUS_AI_GRAPHICAL
     [ -d "$managed_dir" ] || { message "$(translate no_managed_agents)"; exit 1; }
     agents=$(for agent in hermes cursor kimi; do [ ! -f "$managed_dir/$agent" ] || printf '%s\n' "$agent"; done)
     [ -n "$agents" ] || { message "$(translate no_managed_agents)"; exit 1; }
     set -f
     # shellcheck disable=SC2086
     set -- $agents
+    if [ -n "$interface" ]; then
+      exec argvus ai-agents "$interface" --uninstall "$@"
+    fi
     exec argvus ai-agents --uninstall "$@"
     ;;
   launch) [ "$#" -eq 2 ] || exit 2; launch "$2" ;;
   menu)
-    [ "$#" -le 1 ] || exit 2
-    export ARGVUS_AI_GRAPHICAL=1
+    [ "$#" -le 2 ] || exit 2
+    interface=${2:-}
+    case "$interface" in ''|--tui|--gui) ;; *) exit 2 ;; esac
+    ARGVUS_AI_GRAPHICAL=1
+    [ "$interface" != --tui ] || ARGVUS_AI_GRAPHICAL=0
+    export ARGVUS_AI_GRAPHICAL
     agents=$(menu_agents)
-    if [ -z "$agents" ]; then message "$(translate empty)"; exit 1; fi
+    if [ -z "$agents" ] && [ "$interface" != --tui ]; then message "$(translate empty)"; exit 1; fi
     # Each line is a fixed identifier emitted by menu_agents.
     set -f
     # shellcheck disable=SC2086
     set -- $agents
     # The taskbar controls the lifetime of the selector process.
+    if [ -n "$interface" ]; then
+      exec argvus ai-agents "$interface" --selector "$@"
+    fi
     if [ "${ARGVUS_AI_MANAGED_MENU:-0}" = 1 ]; then
       exec argvus ai-agents --selector "$@"
     fi

@@ -57,3 +57,10 @@ Check with `argvus-ai list`; launch with `argvus-ai launch gemini` or select Gem
 The GTK selector shows agents in a grid. Use the arrow keys to move, `/` to search by localized name, description or keyword, `Enter` to launch and `Esc` to close.
 
 Click Clipboard or AI Agents in the taskbar to open its panel. Click the same icon again to close it.
+
+### TUI
+
+```sh
+argvus ai-agents --tui
+argvus-ai uninstall --tui
+```

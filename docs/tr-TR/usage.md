@@ -40,3 +40,10 @@ Ajanlar, `ARGVUS AI Agent` başlıklı ortalanmış bir yüzen Kitty penceresind
 GTK seçicisi ajanları bir ızgarada gösterir. Ok tuşlarıyla gezinin, `/` ile etkin dilde ada, açıklamaya veya anahtar kelimeye göre arayın, `Enter` ile başlatın ve `Esc` ile kapatın.
 
 Paneli açmak için görev çubuğundaki pano veya yapay zekâ ajanları simgesine tıklayın. Kapatmak için aynı simgeye tekrar tıklayın.
+
+### TUI
+
+```sh
+argvus ai-agents --tui
+argvus-ai uninstall --tui
+```

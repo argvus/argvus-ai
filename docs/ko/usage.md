@@ -44,3 +44,10 @@ argvus-ai launch claude
 GTK 선택기는 에이전트를 격자로 표시합니다. 방향키로 이동하고, `/`로 현재 언어의 이름, 설명 또는 키워드를 검색하며, `Enter`로 실행하고 `Esc`로 닫습니다.
 
 작업 표시줄의 클립보드 또는 AI 에이전트 아이콘을 클릭하면 패널이 열립니다. 같은 아이콘을 다시 클릭하면 닫힙니다.
+
+### TUI
+
+```sh
+argvus ai-agents --tui
+argvus-ai uninstall --tui
+```

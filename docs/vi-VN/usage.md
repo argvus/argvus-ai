@@ -42,3 +42,10 @@ Kiểm tra bằng `argvus-ai list`; chạy `argvus-ai launch gemini` hoặc ch�
 Bộ chọn GTK hiển thị các tác nhân theo dạng lưới. Dùng phím mũi tên để di chuyển, `/` để tìm theo tên, mô tả hoặc từ khóa theo ngôn ngữ hiện tại, `Enter` để mở và `Esc` để đóng.
 
 Nhấp biểu tượng bộ nhớ tạm hoặc tác nhân AI trên thanh tác vụ để mở bảng. Nhấp lại cùng biểu tượng để đóng.
+
+### TUI
+
+```sh
+argvus ai-agents --tui
+argvus-ai uninstall --tui
+```

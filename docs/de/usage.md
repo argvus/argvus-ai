@@ -44,3 +44,10 @@ Mit `argvus-ai list` prüfen; mit `argvus-ai launch gemini` starten oder im Men�
 Die GTK-Auswahl zeigt Agenten in einem Raster. Die Pfeiltasten navigieren, `/` sucht nach Name, Beschreibung oder Stichwort in der aktiven Sprache, `Enter` startet und `Esc` schließt die Auswahl.
 
 Ein Klick auf das Symbol der Zwischenablage oder der KI-Agenten öffnet das jeweilige Fenster. Ein erneuter Klick auf dasselbe Symbol schließt es.
+
+### TUI
+
+```sh
+argvus ai-agents --tui
+argvus-ai uninstall --tui
+```

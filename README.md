@@ -14,6 +14,8 @@ Agents run in a centered floating Kitty window titled `ARGVUS AI Agent`, with an
 
 The GTK selector shows agents in a grid. Use the arrow keys to move, `/` to search by localized name, description or keyword, `Enter` to launch and `Esc` to close.
 
+Open the themed terminal selector with `argvus ai-agents --tui`. Use `argvus-ai uninstall --tui` to choose a managed agent and confirm its removal.
+
 The dedicated `ai-agents` Kitty profile hides tabs and disables inherited tab, split and fullscreen shortcuts. It keeps clipboard shortcuts and writes its own runtime configuration under the ARGVUS cache.
 
 Google Antigravity CLI (`agy`) is installed separately using the [official instructions](https://antigravity.google/docs/getting-started?tab=cli). The selector detects it in PATH or `~/.local/bin/agy`.

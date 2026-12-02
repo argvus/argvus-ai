@@ -44,3 +44,10 @@ Vérifiez avec `argvus-ai list`, puis lancez `argvus-ai launch gemini` ou sélec
 Le sélecteur GTK affiche les agents dans une grille. Les flèches permettent de naviguer, `/` de rechercher par nom, description ou mot-clé dans la langue active, `Enter` de lancer et `Esc` de fermer.
 
 Cliquez sur l’icône du presse-papiers ou des agents IA pour ouvrir son panneau. Cliquez de nouveau sur la même icône pour le fermer.
+
+### TUI
+
+```sh
+argvus ai-agents --tui
+argvus-ai uninstall --tui
+```

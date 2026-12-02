@@ -44,3 +44,10 @@ Verifica con `argvus-ai list`; avvia con `argvus-ai launch gemini` o selezionalo
 Il selettore GTK mostra gli agenti in una griglia. Usa le frecce per spostarti, `/` per cercare per nome, descrizione o parola chiave nella lingua attiva, `Enter` per avviare e `Esc` per chiudere.
 
 Fai clic sull’icona degli appunti o degli agenti IA per aprire il pannello. Fai clic di nuovo sulla stessa icona per chiuderlo.
+
+### TUI
+
+```sh
+argvus ai-agents --tui
+argvus-ai uninstall --tui
+```
