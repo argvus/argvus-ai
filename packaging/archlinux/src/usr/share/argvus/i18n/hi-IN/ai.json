@@ -40,5 +40,7 @@
   "selector.description.cursor": "टर्मिनल में Cursor का कोडिंग एजेंट",
   "selector.keywords.cursor": "cursor agent cli विकास",
   "selector.description.kimi": "लंबे संदर्भ वाला Moonshot एजेंट",
-  "selector.keywords.kimi": "moonshot kimi k2 संदर्भ विंडो"
+  "selector.keywords.kimi": "moonshot kimi k2 संदर्भ विंडो",
+  "selector.description.prompt": "AI मॉडल के साथ स्थानीय चैट",
+  "selector.keywords.prompt": "GGUF llama.cpp Ollama Hugging Face"
 }

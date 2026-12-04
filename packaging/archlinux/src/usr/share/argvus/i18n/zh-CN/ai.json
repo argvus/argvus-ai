@@ -40,5 +40,7 @@
   "selector.description.cursor": "终端中的 Cursor 编程代理",
   "selector.keywords.cursor": "cursor agent cli 开发",
   "selector.description.kimi": "支持长上下文的 Moonshot 代理",
-  "selector.keywords.kimi": "moonshot kimi k2 上下文窗口"
+  "selector.keywords.kimi": "moonshot kimi k2 上下文窗口",
+  "selector.description.prompt": "使用 AI 模型进行本地聊天",
+  "selector.keywords.prompt": "GGUF llama.cpp Ollama Hugging Face"
 }

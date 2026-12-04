@@ -40,5 +40,7 @@
   "selector.description.cursor": "Agen pemrograman Cursor di terminal",
   "selector.keywords.cursor": "cursor agent cli pengembangan",
   "selector.description.kimi": "Agen Moonshot dengan konteks panjang",
-  "selector.keywords.kimi": "moonshot kimi k2 jendela konteks"
+  "selector.keywords.kimi": "moonshot kimi k2 jendela konteks",
+  "selector.description.prompt": "Obrolan lokal dengan model AI",
+  "selector.keywords.prompt": "GGUF llama.cpp Ollama Hugging Face"
 }

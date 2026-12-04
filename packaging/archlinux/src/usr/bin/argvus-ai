@@ -51,7 +51,16 @@ list() {
     if available "$agent"; then printf '%s\n' "$agent"; fi
   done
 }
+local_chat_command() {
+  for candidate in hugama mind prompt; do
+    if argvus "$candidate" --help >/dev/null 2>&1; then
+      printf '%s\n' "$candidate"
+      return
+    fi
+  done
+}
 menu_agents() {
+  local_chat_command
   for agent in opencode codex agy qwen gemini; do
     if available "$agent"; then printf '%s\n' "$agent"; fi
   done
@@ -135,6 +144,9 @@ uninstall_agent() {
   rm -f "$record"
 }
 launch() {
+  if [ "$1" = hugama ]; then exec argvus hugama; fi
+  if [ "$1" = mind ]; then exec argvus mind; fi
+  if [ "$1" = prompt ]; then exec argvus prompt; fi
   case "$1" in opencode|codex|claude|agy|qwen|gemini|hermes|cursor|kimi) agent=$1 ;; *) message "$(translate invalid)"; return 2 ;; esac
   if [ "$agent" = claude ] || [ "$agent" = hermes ] || [ "$agent" = cursor ] || [ "$agent" = kimi ]; then
     self=$(command -v "$0")
@@ -163,7 +175,13 @@ case "${1:-menu}" in
     if [ -z "$agents" ]; then printf '{"text":""}\n'; exit 0; fi
     jq -cn --arg tooltip "$(translate title)" '{text:"󰚩",tooltip:$tooltip}'
     ;;
-  list) [ "$#" -eq 1 ] || exit 2; list ;;
+  list)
+    case "$#" in
+      1) list ;;
+      2) [ "$2" = --all ] || exit 2; local_chat_command; list ;;
+      *) exit 2 ;;
+    esac
+    ;;
   uninstall)
     [ "$#" -le 2 ] || exit 2
     interface=

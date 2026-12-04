@@ -40,5 +40,7 @@
   "selector.description.cursor": "Агент Cursor для программирования в терминале",
   "selector.keywords.cursor": "cursor agent cli программирование",
   "selector.description.kimi": "Агент Moonshot с длинным контекстом",
-  "selector.keywords.kimi": "moonshot kimi k2 контекстное окно"
+  "selector.keywords.kimi": "moonshot kimi k2 контекстное окно",
+  "selector.description.prompt": "Локальный чат с моделями ИИ",
+  "selector.keywords.prompt": "GGUF llama.cpp Ollama Hugging Face"
 }

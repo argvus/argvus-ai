@@ -40,5 +40,7 @@
   "selector.description.cursor": "端末で使える Cursor コーディングエージェント",
   "selector.keywords.cursor": "cursor agent cli 開発",
   "selector.description.kimi": "長いコンテキストに対応する Moonshot エージェント",
-  "selector.keywords.kimi": "moonshot kimi k2 コンテキストウィンドウ"
+  "selector.keywords.kimi": "moonshot kimi k2 コンテキストウィンドウ",
+  "selector.description.prompt": "AI モデルを使ったローカルチャット",
+  "selector.keywords.prompt": "GGUF llama.cpp Ollama Hugging Face"
 }

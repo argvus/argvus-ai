@@ -40,5 +40,7 @@
   "selector.description.cursor": "Tác nhân lập trình Cursor trong thiết bị đầu cuối",
   "selector.keywords.cursor": "cursor agent cli phát triển",
   "selector.description.kimi": "Tác nhân Moonshot hỗ trợ ngữ cảnh dài",
-  "selector.keywords.kimi": "moonshot kimi k2 cửa sổ ngữ cảnh"
+  "selector.keywords.kimi": "moonshot kimi k2 cửa sổ ngữ cảnh",
+  "selector.description.prompt": "Trò chuyện cục bộ với mô hình AI",
+  "selector.keywords.prompt": "GGUF llama.cpp Ollama Hugging Face"
 }

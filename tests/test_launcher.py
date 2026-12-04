@@ -16,7 +16,7 @@ class Launcher(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         self.env = dict(os.environ, HOME=str(self.root), PATH=str(self.root), ARGVUS_SYSTEM_CONFIG=str(self.root), LOG=str(self.root / "log"), ARGVUS_AI_CLAUDE_EXECUTABLE=str(self.root / "claude"))
-        self.stub("argvus", 'if [ "$1" = i18n ]; then /usr/bin/printf "%s" "${TRANSLATION:-$4}"; exit 0; fi; /usr/bin/printf "%s\\n" "$@" > "$LOG"; exit "${TERMINAL_STATUS:-0}"')
+        self.stub("argvus", 'if [ "$1" = hugama ] && [ "${2:-}" = --help ]; then exit "${HUGAMA_UNSUPPORTED:-1}"; fi; if [ "$1" = mind ] && [ "${2:-}" = --help ]; then exit "${MIND_UNSUPPORTED:-1}"; fi; if [ "$1" = prompt ] && [ "${2:-}" = --help ]; then exit "${PROMPT_UNSUPPORTED:-0}"; fi; if [ "$1" = i18n ]; then /usr/bin/printf "%s" "${TRANSLATION:-$4}"; exit 0; fi; /usr/bin/printf "%s\\n" "$@" > "$LOG"; exit "${TERMINAL_STATUS:-0}"')
 
         (self.root / "jq").symlink_to(shutil.which("jq"))
         self.stub("id", 'echo "${FAKE_UID:-1000}"')
@@ -29,6 +29,14 @@ class Launcher(unittest.TestCase):
 
     def run_helper(self, *args):
         return subprocess.run([str(HELPER), *args], env=self.env, capture_output=True, text=True)
+
+    def test_local_chat_prefers_current_command(self):
+        self.env.update(HUGAMA_UNSUPPORTED="0", MIND_UNSUPPORTED="0")
+        self.assertEqual(self.run_helper("list", "--all").stdout.splitlines(), ["hugama"])
+        self.assertEqual(self.run_helper("launch", "hugama").returncode, 0)
+        self.assertEqual((self.root / "log").read_text().splitlines(), ["hugama"])
+        self.env["HUGAMA_UNSUPPORTED"] = "1"
+        self.assertEqual(self.run_helper("list", "--all").stdout.splitlines(), ["mind"])
 
     def test_availability(self):
         for commands in [(), ("opencode",), ("codex",), ("claude",), ("opencode", "codex", "claude"), ("agy",), ("qwen",), ("gemini",)]:
@@ -117,17 +125,17 @@ class Launcher(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertTrue((self.root / "agent").exists())
 
-    def test_empty_menu(self):
+    def test_menu_without_agents_still_offers_prompt(self):
         (self.root / "mise").unlink()
-        self.assertNotEqual(self.run_helper("menu").returncode, 0)
-        self.assertEqual((self.root / "log").read_text().splitlines(), ["ai-agents", "--error", "empty"])
+        self.assertEqual(self.run_helper("menu").returncode, 0)
+        self.assertEqual((self.root / "log").read_text().splitlines(), ["ai-agents", "--selector", "prompt"])
 
     def test_menu_forwards_available_ids_and_selector_failure(self):
         self.stub("opencode")
         self.stub("gemini")
         self.assertEqual(self.run_helper("menu").returncode, 0)
         self.assertEqual((self.root / "log").read_text().splitlines(), [
-            "ai-agents", "--selector", "opencode", "gemini", "claude",
+            "ai-agents", "--selector", "prompt", "opencode", "gemini", "claude",
         ])
         self.env["TERMINAL_STATUS"] = "2"
         self.assertEqual(self.run_helper("menu").returncode, 1)
@@ -136,8 +144,23 @@ class Launcher(unittest.TestCase):
         self.stub("codex")
         self.assertEqual(self.run_helper("menu", "--tui").returncode, 0)
         self.assertEqual((self.root / "log").read_text().splitlines(), [
-            "ai-agents", "--tui", "--selector", "codex", "claude",
+            "ai-agents", "--tui", "--selector", "prompt", "codex", "claude",
         ])
+
+    def test_prompt_launch_and_listing(self):
+        self.assertEqual(self.run_helper("launch", "prompt").returncode, 0)
+        self.assertEqual((self.root / "log").read_text().splitlines(), ["prompt"])
+        self.assertNotIn("prompt", self.run_helper("list").stdout.splitlines())
+        self.assertIn("prompt", self.run_helper("list", "--all").stdout.splitlines())
+
+    def test_older_master_keeps_agent_menu_available(self):
+        self.env["PROMPT_UNSUPPORTED"] = "1"
+        self.stub("opencode")
+        self.assertEqual(self.run_helper("menu").returncode, 0)
+        self.assertEqual((self.root / "log").read_text().splitlines(), [
+            "ai-agents", "--selector", "opencode", "claude",
+        ])
+        self.assertNotIn("prompt", self.run_helper("list", "--all").stdout.splitlines())
 
     def test_invalid(self):
         self.assertEqual(self.run_helper("launch", "bad; touch injected").returncode, 2)
@@ -161,8 +184,8 @@ class Launcher(unittest.TestCase):
 
     def test_status(self):
         (self.root / "mise").unlink()
-        self.assertNotEqual(self.run_helper("status", "--check").returncode, 0)
-        self.assertEqual(json.loads(self.run_helper("status").stdout), {"text": ""})
+        self.assertEqual(self.run_helper("status", "--check").returncode, 0)
+        self.assertTrue(json.loads(self.run_helper("status").stdout)["text"])
         self.stub("opencode")
         self.assertEqual(self.run_helper("status", "--check").returncode, 0)
         self.assertTrue(json.loads(self.run_helper("status").stdout)["text"])
@@ -208,7 +231,7 @@ class Launcher(unittest.TestCase):
 
     def test_uninstalled_claude_can_be_selected(self):
         self.assertEqual(self.run_helper("menu").returncode, 0)
-        self.assertIn("--selector\nclaude\n", (self.root / "log").read_text())
+        self.assertIn("--selector\nprompt\nclaude\n", (self.root / "log").read_text())
         self.assertFalse((self.root / "mise-log").exists())
         self.assertEqual(self.run_helper("status", "--check").returncode, 0)
 

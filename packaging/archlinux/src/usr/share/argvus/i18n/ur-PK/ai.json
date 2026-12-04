@@ -40,5 +40,7 @@
   "selector.description.cursor": "ٹرمینل میں Cursor کا کوڈنگ ایجنٹ",
   "selector.keywords.cursor": "cursor agent cli ترقی",
   "selector.description.kimi": "طویل سیاق والا Moonshot ایجنٹ",
-  "selector.keywords.kimi": "moonshot kimi k2 سیاق ونڈو"
+  "selector.keywords.kimi": "moonshot kimi k2 سیاق ونڈو",
+  "selector.description.prompt": "AI ماڈلز کے ساتھ مقامی گفتگو",
+  "selector.keywords.prompt": "GGUF llama.cpp Ollama Hugging Face"
 }

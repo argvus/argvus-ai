@@ -40,5 +40,7 @@
   "selector.description.cursor": "Terminalde Cursor kodlama ajanı",
   "selector.keywords.cursor": "cursor agent cli geliştirme",
   "selector.description.kimi": "Uzun bağlamlı Moonshot ajanı",
-  "selector.keywords.kimi": "moonshot kimi k2 bağlam penceresi"
+  "selector.keywords.kimi": "moonshot kimi k2 bağlam penceresi",
+  "selector.description.prompt": "Yapay zekâ modelleriyle yerel sohbet",
+  "selector.keywords.prompt": "GGUF llama.cpp Ollama Hugging Face"
 }

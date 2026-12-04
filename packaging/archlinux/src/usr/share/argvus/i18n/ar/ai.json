@@ -40,5 +40,7 @@
   "selector.description.cursor": "وكيل برمجة Cursor في الطرفية",
   "selector.keywords.cursor": "cursor agent cli تطوير",
   "selector.description.kimi": "وكيل Moonshot يدعم السياقات الطويلة",
-  "selector.keywords.kimi": "moonshot kimi k2 نافذة السياق"
+  "selector.keywords.kimi": "moonshot kimi k2 نافذة السياق",
+  "selector.description.prompt": "محادثة محلية مع نماذج الذكاء الاصطناعي",
+  "selector.keywords.prompt": "GGUF llama.cpp Ollama Hugging Face"
 }

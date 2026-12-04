@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=ARGVUS Hugama
+Exec=argvus hugama
+Icon=utilities-terminal
+Terminal=false
+Categories=Utility;

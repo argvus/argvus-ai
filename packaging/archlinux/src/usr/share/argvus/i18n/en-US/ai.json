@@ -40,5 +40,7 @@
   "selector.description.cursor": "Cursor coding agent in the terminal",
   "selector.keywords.cursor": "cursor agent cli coding",
   "selector.description.kimi": "Moonshot coding agent with long context",
-  "selector.keywords.kimi": "moonshot kimi k2 long context"
+  "selector.keywords.kimi": "moonshot kimi k2 long context",
+  "selector.description.prompt": "Chat locally with AI models",
+  "selector.keywords.prompt": "GGUF llama.cpp Ollama Hugging Face"
 }
