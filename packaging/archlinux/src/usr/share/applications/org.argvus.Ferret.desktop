@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=ARGVUS Hugama
-Exec=argvus hugama
+Name=ARGVUS Ferret
+Exec=argvus ferret
 Icon=utilities-terminal
 Terminal=false
 Categories=Utility;

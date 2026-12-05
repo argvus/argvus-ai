@@ -1,9 +1,9 @@
-# ARGVUS Hugama
+# ARGVUS Ferret
 
-ARGVUS Hugama bietet lokalen Chat mit GGUF- und Ollama-Modellen. Das optionale Paket `argvus-ai` schaltet die Anwendung im Launcher und KI-Menü frei.
+ARGVUS Ferret bietet lokalen Chat mit GGUF- und Ollama-Modellen. Das optionale Paket `argvus-ai` schaltet die Anwendung im Launcher und KI-Menü frei.
 
 ```bash
 argvus-ai menu
 argvus-ai list --all
-argvus-ai launch hugama
+argvus-ai launch ferret
 ```

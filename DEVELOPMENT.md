@@ -243,6 +243,6 @@ See also [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution workflow.
 
 There is no package .install or user service. launch claude opens the native terminal with argvus-ai run-claude; that internal command refuses root, resolves the installed mise version, runs mise install claude from HOME only if missing, validates the executable, prepends its directory to PATH and execs it. A subshell confines the installation working directory so project cwd is retained. list/status/menu are read-only; the menu includes Claude as installable whenever mise exists. Runtime catalogs describe installation failures. Tests stub both installation and terminal execution without downloading agents.
 
-## ARGVUS Hugama
+## ARGVUS Ferret
 
-The `argvus` package supplies the application and its inference infrastructure. This package owns the desktop entry and adds the local chat choice to the AI selector. Keep `argvus-ai list` compatible with agent consumers. Use `list --all` to include Hugama. The package payload does not contain model or conversation data.
+The `argvus` package supplies the application and its inference infrastructure. This package owns the desktop entry and adds the local chat choice to the AI selector. Keep `argvus-ai list` compatible with agent consumers. Use `list --all` to include Ferret. The package payload does not contain model or conversation data.

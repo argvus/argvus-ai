@@ -16,7 +16,7 @@ class Launcher(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         self.env = dict(os.environ, HOME=str(self.root), PATH=str(self.root), ARGVUS_SYSTEM_CONFIG=str(self.root), LOG=str(self.root / "log"), ARGVUS_AI_CLAUDE_EXECUTABLE=str(self.root / "claude"))
-        self.stub("argvus", 'if [ "$1" = hugama ] && [ "${2:-}" = --help ]; then exit "${HUGAMA_UNSUPPORTED:-1}"; fi; if [ "$1" = mind ] && [ "${2:-}" = --help ]; then exit "${MIND_UNSUPPORTED:-1}"; fi; if [ "$1" = prompt ] && [ "${2:-}" = --help ]; then exit "${PROMPT_UNSUPPORTED:-0}"; fi; if [ "$1" = i18n ]; then /usr/bin/printf "%s" "${TRANSLATION:-$4}"; exit 0; fi; /usr/bin/printf "%s\\n" "$@" > "$LOG"; exit "${TERMINAL_STATUS:-0}"')
+        self.stub("argvus", 'if [ "$1" = ferret ] && [ "${2:-}" = --help ]; then exit "${FERRET_UNSUPPORTED:-1}"; fi; if [ "$1" = mind ] && [ "${2:-}" = --help ]; then exit "${MIND_UNSUPPORTED:-1}"; fi; if [ "$1" = prompt ] && [ "${2:-}" = --help ]; then exit "${PROMPT_UNSUPPORTED:-0}"; fi; if [ "$1" = i18n ]; then /usr/bin/printf "%s" "${TRANSLATION:-$4}"; exit 0; fi; /usr/bin/printf "%s\\n" "$@" > "$LOG"; exit "${TERMINAL_STATUS:-0}"')
 
         (self.root / "jq").symlink_to(shutil.which("jq"))
         self.stub("id", 'echo "${FAKE_UID:-1000}"')
@@ -31,11 +31,11 @@ class Launcher(unittest.TestCase):
         return subprocess.run([str(HELPER), *args], env=self.env, capture_output=True, text=True)
 
     def test_local_chat_prefers_current_command(self):
-        self.env.update(HUGAMA_UNSUPPORTED="0", MIND_UNSUPPORTED="0")
-        self.assertEqual(self.run_helper("list", "--all").stdout.splitlines(), ["hugama"])
-        self.assertEqual(self.run_helper("launch", "hugama").returncode, 0)
-        self.assertEqual((self.root / "log").read_text().splitlines(), ["hugama"])
-        self.env["HUGAMA_UNSUPPORTED"] = "1"
+        self.env.update(FERRET_UNSUPPORTED="0", MIND_UNSUPPORTED="0")
+        self.assertEqual(self.run_helper("list", "--all").stdout.splitlines(), ["ferret"])
+        self.assertEqual(self.run_helper("launch", "ferret").returncode, 0)
+        self.assertEqual((self.root / "log").read_text().splitlines(), ["ferret"])
+        self.env["FERRET_UNSUPPORTED"] = "1"
         self.assertEqual(self.run_helper("list", "--all").stdout.splitlines(), ["mind"])
 
     def test_availability(self):

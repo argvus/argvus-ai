@@ -52,7 +52,7 @@ list() {
   done
 }
 local_chat_command() {
-  for candidate in hugama mind prompt; do
+  for candidate in ferret mind prompt; do
     if argvus "$candidate" --help >/dev/null 2>&1; then
       printf '%s\n' "$candidate"
       return
@@ -144,7 +144,7 @@ uninstall_agent() {
   rm -f "$record"
 }
 launch() {
-  if [ "$1" = hugama ]; then exec argvus hugama; fi
+  if [ "$1" = ferret ]; then exec argvus ferret; fi
   if [ "$1" = mind ]; then exec argvus mind; fi
   if [ "$1" = prompt ]; then exec argvus prompt; fi
   case "$1" in opencode|codex|claude|agy|qwen|gemini|hermes|cursor|kimi) agent=$1 ;; *) message "$(translate invalid)"; return 2 ;; esac

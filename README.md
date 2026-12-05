@@ -24,6 +24,6 @@ Hermes, Cursor CLI and Kimi Code install using their official installers on firs
 
 Gemini CLI is included through Arch's `gemini-cli` package dependency. Use `argvus-ai list` to check availability and `argvus-ai launch gemini` to start it; Google authentication is handled by Gemini CLI.
 
-## ARGVUS Hugama
+## ARGVUS Ferret
 
-This package makes [ARGVUS Hugama](docs/en/prompt.md) available in the AI menu and launcher. The application and inference infrastructure are supplied by `argvus`. Use `argvus-ai launch hugama` or `argvus hugama`. Removing this package preserves user history, configurations and models.
+This package makes [ARGVUS Ferret](docs/en/prompt.md) available in the AI menu and launcher. The application and inference infrastructure are supplied by `argvus`. Use `argvus-ai launch ferret` or `argvus ferret`. Removing this package preserves user history, configurations and models.
