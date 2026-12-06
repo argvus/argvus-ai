@@ -21,6 +21,6 @@ Claude Code پہلی بار منتخب کرنے پر Anthropic کے سرکاری
 
 ## معاون ایجنٹ
 
-یہ انضمام Arch پیکیجز سے OpenCode، Codex، Qwen Code اور Gemini CLI؛ Anthropic کے سرکاری انسٹالر سے Claude Code؛ الگ نصب ہونے پر Antigravity؛ پہلی بار چلنے پر سرکاری انسٹالر استعمال کرنے والے Hermes، Cursor CLI اور Kimi؛ اور `argvus` پیکیج سے فعال ہونے پر ARGVUS Ferret کو سپورٹ کرتا ہے۔ ARGVUS کے زیرِ انتظام بیرونی ایجنٹس کی فہرست اور انہیں ہٹانے کے طریقے کے لیے [استعمال گائیڈ](usage/) دیکھیں۔
+یہ انضمام Arch پیکیجز سے OpenCode، Codex، Qwen Code اور Gemini CLI؛ Anthropic کے سرکاری انسٹالر سے Claude Code؛ الگ نصب ہونے پر Antigravity؛ پہلی بار چلنے پر سرکاری انسٹالر استعمال کرنے والے Hermes، Cursor CLI اور Kimi؛ اور `argvus-ferret` پیکیج سے انسٹال ہونے والے ARGVUS Ferret کو سپورٹ کرتا ہے، جس پر یہ پیکیج منحصر ہے۔ ARGVUS کے زیرِ انتظام بیرونی ایجنٹس کی فہرست اور انہیں ہٹانے کے طریقے کے لیے [استعمال گائیڈ](usage/) دیکھیں۔
 
 Gemini CLI کو Arch `gemini-cli` انحصاری فراہم کرتی ہے اور `gemini` دستیاب ہونے پر سلیکٹر میں دکھائی دیتی ہے۔

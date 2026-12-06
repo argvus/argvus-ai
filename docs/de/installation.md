@@ -11,7 +11,7 @@ sudo pacman -S argvus-ai
 ```
 Für einen unveröffentlichten lokalen Build führen Sie `make validate` und `make build` im Quellrepository `argvus-ai` aus und installieren dann das resultierende `.pkg.tar.zst` aus `build/dist/` mit `sudo pacman -U /path/to/package.pkg.tar.zst`. Pacman muss in der Lage sein, seine Abhängigkeiten aufzulösen, einschließlich des Master-Pakets `argvus`.
 
-Das Paket benötigt `argvus`, `bash`, `kitty`, `jq`, `curl`, `opencode`, `openai-codex`, `qwen-code` und `gemini-cli`.
+Das Paket benötigt `argvus`, `argvus-ferret`, `bash`, `kitty`, `jq`, `curl`, `opencode`, `openai-codex`, `qwen-code` und `gemini-cli`.
 
 ## Desktop-Integration
 

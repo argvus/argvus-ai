@@ -19,7 +19,7 @@ Claude Code ۔ﮯﺗﻮﮨ ﮟﯿﮩﻧ
 
 ## ﺮﭘ ﻝﺎﻤﻌﺘﺳﺍ ﮧﺒﺗﺮﻣ ﯽﻠﮩﭘ
 
-پیکیج کے لیے `argvus`، `bash`، `kitty`، `jq`، `curl`، `opencode`، `openai-codex`، `qwen-code` اور `gemini-cli` درکار ہیں۔
+پیکیج کے لیے `argvus`، `argvus-ferret`، `bash`، `kitty`، `jq`، `curl`، `opencode`، `openai-codex`، `qwen-code` اور `gemini-cli` درکار ہیں۔
 
 ## ہٹا دیں۔
 

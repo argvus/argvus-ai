@@ -18,6 +18,6 @@ ARGVUS Ferret을 사용할 수 있으면 AI 에이전트 메뉴에서 코딩 에
 
 ## 지원되는 에이전트
 
-이 통합은 Arch 패키지의 OpenCode, Codex, Qwen Code, Gemini CLI와 Anthropic 공식 설치 프로그램을 통한 Claude Code를 지원합니다. 별도로 설치한 Antigravity, 첫 실행 시 공식 설치 프로그램을 사용하는 Hermes, Cursor CLI, Kimi, 그리고 `argvus` 패키지에서 활성화한 ARGVUS Ferret도 지원합니다. ARGVUS가 관리하는 외부 에이전트의 목록 및 제거 방법은 [사용 안내](usage/)를 참조하세요.
+이 통합은 Arch 패키지의 OpenCode, Codex, Qwen Code, Gemini CLI와 Anthropic 공식 설치 프로그램을 통한 Claude Code를 지원합니다. 별도로 설치한 Antigravity, 첫 실행 시 공식 설치 프로그램을 사용하는 Hermes, Cursor CLI, Kimi, 그리고 이 패키지가 의존하는 `argvus-ferret` 패키지로 설치되는 ARGVUS Ferret도 지원합니다. ARGVUS가 관리하는 외부 에이전트의 목록 및 제거 방법은 [사용 안내](usage/)를 참조하세요.
 
 Gemini CLI는 Arch `gemini-cli` 의존성으로 제공되며 `gemini` 명령을 사용할 수 있으면 선택기에 표시됩니다.

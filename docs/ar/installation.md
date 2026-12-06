@@ -11,7 +11,7 @@ description:                               .ﻞﻴﻛﻭ ﻞﻛ ﺪﻳﻭﺰﺗ 
 sudo pacman -S argvus-ai
 ```
 
-تتطلب الحزمة `argvus` و`bash` و`kitty` و`jq` و`curl` و`opencode` و`openai-codex` و`qwen-code` و`gemini-cli`.
+تتطلب الحزمة `argvus` و`argvus-ferret` و`bash` و`kitty` و`jq` و`curl` و`opencode` و`openai-codex` و`qwen-code` و`gemini-cli`.
 
 ##                                                               ﺐﺘﻜﻤﻟﺍ ﺢﻄﺳ ﻞﻣﺎﻜﺗ
 

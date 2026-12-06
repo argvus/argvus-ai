@@ -18,6 +18,6 @@ ARGVUS Ferret が利用可能な場合、AI エージェントメニューでコ
 
 ## サポートされているエージェント
 
-この統合は、Arch パッケージの OpenCode、Codex、Qwen Code、Gemini CLI、Anthropic 公式インストーラーによる Claude Code、別途インストールした場合の Antigravity、初回起動時に公式インストーラーを使う Hermes、Cursor CLI、Kimi、および `argvus` パッケージで有効になる ARGVUS Ferret に対応しています。 ARGVUS が管理する外部エージェントの一覧表示とアンインストール方法は、[使用ガイド](usage/) を参照してください。
+この統合は、Arch パッケージの OpenCode、Codex、Qwen Code、Gemini CLI、Anthropic 公式インストーラーによる Claude Code、別途インストールした場合の Antigravity、初回起動時に公式インストーラーを使う Hermes、Cursor CLI、Kimi、および `argvus-ferret` パッケージでインストールされる ARGVUS Ferret に対応しています（このパッケージはそれに依存します）。 ARGVUS が管理する外部エージェントの一覧表示とアンインストール方法は、[使用ガイド](usage/) を参照してください。
 
 Gemini CLI は Arch の依存パッケージ `gemini-cli` として含まれ、`gemini` が利用可能になると選択メニューに表示されます。

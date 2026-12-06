@@ -1,6 +1,6 @@
 # ARGVUS Ferret
 
-يوفر ARGVUS Ferret محادثة محلية باستخدام نماذج GGUF وOllama. ثبّت الحزمة الاختيارية `argvus-ai` لإظهاره في المشغّل وقائمة الذكاء الاصطناعي.
+يوفر ARGVUS Ferret محادثة محلية باستخدام نماذج GGUF وOllama. تأتي من الحزمة `argvus-ferret` التي تعتمد عليها الحزمة الاختيارية `argvus-ai`: يؤدي تثبيت `argvus-ai` إلى تثبيت Ferret وإضافته إلى المشغّل وقائمة الذكاء الاصطناعي، وتملك `argvus-ferret` إدخال سطح المكتب الخاص به.
 
 ```bash
 argvus-ai menu

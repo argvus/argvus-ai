@@ -247,4 +247,4 @@ There is no package `.install` hook or user service for Claude. Selecting Claude
 
 ## ARGVUS Ferret
 
-The `argvus` package supplies the application and its inference infrastructure. This package owns the desktop entry and adds the local chat choice to the AI selector. Keep `argvus-ai list` compatible with agent consumers. Use `list --all` to include Ferret. The package payload does not contain model or conversation data.
+The `argvus-ferret` package supplies the application, its desktop entry (`argvus-ferret.desktop`) and its inference dependencies (`llama-cpp`, `ollama`, `bubblewrap`). The `argvus` package only provides the `argvus ferret` route. This package depends on `argvus-ferret` and adds the local chat choice to the AI selector; it does not ship a Ferret desktop entry. Keep `argvus-ai list` compatible with agent consumers. Use `list --all` to include Ferret. The package payload does not contain model or conversation data.

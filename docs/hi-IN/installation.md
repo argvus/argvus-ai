@@ -11,7 +11,7 @@ description: argvus-ai इंस्टॉल करें और समझें
 sudo pacman -S argvus-ai
 ```
 
-इस पैकेज के लिए `argvus`, `bash`, `kitty`, `jq`, `curl`, `opencode`, `openai-codex`, `qwen-code` और `gemini-cli` आवश्यक हैं।
+इस पैकेज के लिए `argvus`, `argvus-ferret`, `bash`, `kitty`, `jq`, `curl`, `opencode`, `openai-codex`, `qwen-code` और `gemini-cli` आवश्यक हैं।
 
 ## डेस्कटॉप इंटीग्रेशन
 

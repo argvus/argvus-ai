@@ -18,6 +18,6 @@ description: 从 ARGVUS 桌面打开编程代理。
 
 ## 支持代理
 
-此集成支持 Arch 软件包中的 OpenCode、Codex、Qwen Code 和 Gemini CLI；通过 Anthropic 官方安装程序安装 Claude Code；单独安装后使用 Antigravity；首次启动时通过官方安装程序安装 Hermes、Cursor CLI 和 Kimi；以及由 `argvus` 软件包启用的 ARGVUS Ferret。 有关如何查看和卸载由 ARGVUS 管理的外部代理，请参阅[使用指南](usage/)。
+此集成支持 Arch 软件包中的 OpenCode、Codex、Qwen Code 和 Gemini CLI；通过 Anthropic 官方安装程序安装 Claude Code；单独安装后使用 Antigravity；首次启动时通过官方安装程序安装 Hermes、Cursor CLI 和 Kimi；以及由本软件包所依赖的 `argvus-ferret` 软件包安装的 ARGVUS Ferret。 有关如何查看和卸载由 ARGVUS 管理的外部代理，请参阅[使用指南](usage/)。
 
 Gemini CLI 由 Arch 依赖包 `gemini-cli` 提供，`gemini` 命令可用时会显示在选择器中。

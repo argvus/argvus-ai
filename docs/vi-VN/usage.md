@@ -5,7 +5,7 @@ description: Chọn tác nhân, điều khiển biểu tượng thanh tác vụ 
 
 ## Mở một tác nhân
 
-Nhấn **SUPER + A**, nhấp vào biểu tượng robot trên thanh tác vụ hoặc chọn mục tác nhân trong trình khởi chạy ứng dụng. Khi khả dụng, ARGVUS Ferret xuất hiện trước các tác nhân lập trình. Claude Code có thể được cài đặt lần đầu qua trình cài đặt chính thức của Anthropic nếu có `curl` và `bash`; **Esc** đóng bộ chọn mà không khởi chạy hoặc tải xuống gì. Bộ chọn hiển thị các tệp thực thi OpenCode và Codex hiện có. Bộ chọn hiển thị các tệp thực thi OpenCode và Codex hiện có.
+Nhấn **SUPER + A**, nhấp vào biểu tượng robot trên thanh tác vụ hoặc chọn mục tác nhân trong trình khởi chạy ứng dụng. Khi khả dụng, ARGVUS Ferret xuất hiện trước các tác nhân lập trình. Ferret đến từ gói `argvus-ferret`, gói sở hữu mục trên màn hình của nó. Claude Code có thể được cài đặt lần đầu qua trình cài đặt chính thức của Anthropic nếu có `curl` và `bash`; **Esc** đóng bộ chọn mà không khởi chạy hoặc tải xuống gì. Bộ chọn hiển thị các tệp thực thi OpenCode và Codex hiện có. Bộ chọn hiển thị các tệp thực thi OpenCode và Codex hiện có.
 
 Thiết bị đầu cuối kế thừa thư mục làm việc của người gọi; khởi chạy đồ họa thường bắt đầu từ thư mục chính của phiên. Bắt đầu một tác nhân từ thiết bị đầu cuối của dự án khi bạn cần một thư mục làm việc cụ thể.
 

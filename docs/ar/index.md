@@ -19,7 +19,7 @@ The `ai` المدونات المقدمة في الـ 18 ARGVUS الوصلات ا
 
 ## تغطية الوكيل
 
-يدعم التكامل OpenCode وCodex وQwen Code وGemini CLI من حزم Arch؛ وClaude Code عبر أداة Anthropic الرسمية؛ وAntigravity عند تثبيته منفصلاً؛ وHermes وCursor CLI وKimi عبر أدوات التثبيت الرسمية عند التشغيل الأول؛ وARGVUS Ferret عند تفعيله بواسطة حزمة `argvus`. راجع [دليل الاستخدام](usage/) لمعرفة كيفية عرض الوكلاء الخارجيين الذين يديرهم ARGVUS وإلغاء تثبيتهم.
+يدعم التكامل OpenCode وCodex وQwen Code وGemini CLI من حزم Arch؛ وClaude Code عبر أداة Anthropic الرسمية؛ وAntigravity عند تثبيته منفصلاً؛ وHermes وCursor CLI وKimi عبر أدوات التثبيت الرسمية عند التشغيل الأول؛ وARGVUS Ferret، الذي تثبته حزمة `argvus-ferret` التي تعتمد عليها هذه الحزمة. راجع [دليل الاستخدام](usage/) لمعرفة كيفية عرض الوكلاء الخارجيين الذين يديرهم ARGVUS وإلغاء تثبيتهم.
 
 ## الوكلاء المعتمدون
 

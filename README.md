@@ -26,4 +26,4 @@ Gemini CLI is included through Arch's `gemini-cli` package dependency. Use `argv
 
 ## ARGVUS Ferret
 
-This package makes [ARGVUS Ferret](docs/en/prompt.md) available in the AI menu and launcher. The application and inference infrastructure are supplied by `argvus`. Use `argvus-ai launch ferret` or `argvus ferret`. Removing this package preserves user history, configurations and models. When selected from the GTK selector, Ferret opens in the same centered 1399 × 920 Kitty frame as the other agents.
+This package depends on `argvus-ferret`, so installing it installs [ARGVUS Ferret](docs/en/prompt.md). The `argvus-ferret` package provides the application, its desktop entry and its runtime dependencies (`llama-cpp`, `ollama`, `bubblewrap`); this package adds Ferret to the AI menu and launcher. Use `argvus-ai launch ferret` or `argvus ferret`. Removing this package preserves user history, configurations and models. When selected from the GTK selector, Ferret opens in the same centered 1399 × 920 Kitty frame as the other agents.

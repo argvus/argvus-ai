@@ -13,7 +13,7 @@ sudo pacman -S argvus-ai
 
 Yayımlanmamış yerel bir derleme için, `argvus-ai` kaynak deposunda `make validate` ve `make build` çalıştırın, ardından ortaya çıkan  `argvus-ai` `.pkg.tar.zst`'yu `build/dist/`'den `sudo pacman -U /path/to/package.pkg.tar.zst` ile kurun. Pacman, ana `argvus` paketi de dahil olmak üzere bağımlılıklarını çözebilmelidir.
 
-Paket için `argvus`, `bash`, `kitty`, `jq`, `curl`, `opencode`, `openai-codex`, `qwen-code` ve `gemini-cli` gerekir.
+Paket için `argvus`, `argvus-ferret`, `bash`, `kitty`, `jq`, `curl`, `opencode`, `openai-codex`, `qwen-code` ve `gemini-cli` gerekir.
 
 ## Masaüstü entegrasyonu
 

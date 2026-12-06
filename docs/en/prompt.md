@@ -1,6 +1,6 @@
 # ARGVUS Ferret
 
-ARGVUS Ferret is a local chat application for GGUF models and Ollama models. Install the optional `argvus-ai` package to expose it in the launcher and AI menu.
+ARGVUS Ferret is a local chat application for GGUF models and Ollama models. It comes from the `argvus-ferret` package, which the optional `argvus-ai` package depends on. Installing `argvus-ai` installs Ferret and adds it to the launcher and AI menu; the `argvus-ferret` package owns its desktop entry.
 
 ```bash
 argvus-ai menu
@@ -11,7 +11,7 @@ argvus-ai launch ferret
 
 ## Install runtimes and download models
 
-The `argvus` package depends on `llama-cpp` and Ollama. For a terminal workflow, install them explicitly with `sudo pacman -S llama-cpp ollama`. Vulkan acceleration is optional. Install `ggml-vulkan` for llama.cpp or `ollama-vulkan` for Ollama when supported by your GPU. The optional `argvus-ai` package adds launcher and AI menu integration.
+The `argvus-ferret` package depends on `llama-cpp`, `ollama` and `bubblewrap`, which are installed with it. Vulkan acceleration is optional. Install `ggml-vulkan` for llama.cpp or `ollama-vulkan` for Ollama when supported by your GPU. The optional `argvus-ai` package installs Ferret and adds launcher and AI menu integration.
 
 Download a GGUF model from Hugging Face with llama.cpp, then use its local inference CLI:
 

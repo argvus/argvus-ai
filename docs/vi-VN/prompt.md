@@ -1,6 +1,6 @@
 # ARGVUS Ferret
 
-ARGVUS Ferret hỗ trợ trò chuyện cục bộ với mô hình GGUF và Ollama. Hãy cài gói tùy chọn `argvus-ai` để ứng dụng xuất hiện trong trình khởi chạy và menu AI.
+ARGVUS Ferret hỗ trợ trò chuyện cục bộ với mô hình GGUF và Ollama. Ferret đến từ gói `argvus-ferret`, gói mà gói tùy chọn `argvus-ai` phụ thuộc vào: cài `argvus-ai` sẽ cài Ferret và thêm vào trình khởi chạy và menu AI. Mục trên màn hình thuộc gói `argvus-ferret`.
 
 ```bash
 argvus-ai menu

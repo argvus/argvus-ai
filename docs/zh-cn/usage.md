@@ -4,7 +4,7 @@ description: 选择代理，控制任务栏图标并诊断缺失的集成。
 ---
 ## 打开代理
 
-按 **SUPER + A**、点击任务栏机器人，或在应用启动器中选择代理。ARGVUS Ferret 可用时会排在编程代理之前。如果系统中有 `curl` 和 `bash`，Claude Code 可在首次使用时通过 Anthropic 官方安装程序安装；按 **Esc** 会关闭选择器，不会启动或下载任何内容。 选择器会显示可用的 OpenCode 和 Codex 可执行程序。 选择器会显示可用的 OpenCode 和 Codex 可执行程序。
+按 **SUPER + A**、点击任务栏机器人，或在应用启动器中选择代理。ARGVUS Ferret 可用时会排在编程代理之前。Ferret 来自 `argvus-ferret` 软件包，其桌面条目也由该软件包提供。如果系统中有 `curl` 和 `bash`，Claude Code 可在首次使用时通过 Anthropic 官方安装程序安装；按 **Esc** 会关闭选择器，不会启动或下载任何内容。 选择器会显示可用的 OpenCode 和 Codex 可执行程序。 选择器会显示可用的 OpenCode 和 Codex 可执行程序。
 
 终端会继承调用者的工作目录；图形界面启动通常从会话的主目录开始。当你需要特定的工作目录时，请从项目终端启动代理。
 

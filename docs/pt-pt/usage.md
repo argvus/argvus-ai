@@ -5,7 +5,7 @@ description: Selecione agentes, controle o ícone da taskbar e diagnostique inte
 
 ## Abrir um agente
 
-Prima **SUPER + A**, clique no robô da taskbar ou escolha um agente no lançador de aplicações. Quando disponível, o ARGVUS Ferret aparece antes dos agentes de programação. O Claude Code pode ser instalado na primeira utilização através do instalador oficial da Anthropic, se `curl` e `bash` estiverem disponíveis; **Esc** cancela sem iniciar nem descarregar nada. O seletor mostra as instalações executáveis disponíveis do OpenCode e do Codex. O seletor mostra as instalações executáveis disponíveis do OpenCode e do Codex.
+Prima **SUPER + A**, clique no robô da taskbar ou escolha um agente no lançador de aplicações. Quando disponível, o ARGVUS Ferret aparece antes dos agentes de programação. O Ferret vem do pacote `argvus-ferret`, que é proprietário da sua entrada de aplicação. O Claude Code pode ser instalado na primeira utilização através do instalador oficial da Anthropic, se `curl` e `bash` estiverem disponíveis; **Esc** cancela sem iniciar nem descarregar nada. O seletor mostra as instalações executáveis disponíveis do OpenCode e do Codex. O seletor mostra as instalações executáveis disponíveis do OpenCode e do Codex.
 
 O terminal herda o diretório de trabalho de quem o chamou; aberturas gráficas normalmente começam no diretório pessoal da sessão. Inicie o agente pelo terminal de um projeto quando precisar de um diretório específico.
 

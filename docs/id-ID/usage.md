@@ -5,7 +5,7 @@ description: Pilih agen, kontrol ikon taskbar dan diagnosa integrasi yang hilang
 
 ## Buka agen
 
-Tekan **SUPER + A**, klik robot taskbar, atau pilih entri agen di peluncur aplikasi. Jika tersedia, ARGVUS Ferret tercantum sebelum agen pemrograman. Claude Code dapat dipasang saat penggunaan pertama melalui pemasang resmi Anthropic jika `curl` dan `bash` tersedia; **Esc** membatalkan pemilih tanpa menjalankan atau mengunduh apa pun. Pemilih menampilkan executable OpenCode dan Codex yang tersedia. Pemilih menampilkan executable OpenCode dan Codex yang tersedia.
+Tekan **SUPER + A**, klik robot taskbar, atau pilih entri agen di peluncur aplikasi. Jika tersedia, ARGVUS Ferret tercantum sebelum agen pemrograman. Ferret berasal dari paket `argvus-ferret`, yang memiliki entri desktopnya. Claude Code dapat dipasang saat penggunaan pertama melalui pemasang resmi Anthropic jika `curl` dan `bash` tersedia; **Esc** membatalkan pemilih tanpa menjalankan atau mengunduh apa pun. Pemilih menampilkan executable OpenCode dan Codex yang tersedia. Pemilih menampilkan executable OpenCode dan Codex yang tersedia.
 
 Terminal mewarisi direktori kerja pemanggil; peluncuran grafis biasanya dimulai dari direktori home sesi. Mulai agen dari terminal proyek ketika Anda membutuhkan direktori kerja tertentu.
 

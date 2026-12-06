@@ -17,6 +17,6 @@ The `ai` catalog is provided in all 18 ARGVUS interface languages and uses the s
 
 ## Supported agents
 
-The integration supports OpenCode, Codex, Qwen Code and Gemini CLI from Arch packages; Claude Code through Anthropic’s official installer; Antigravity when installed separately; Hermes, Cursor CLI and Kimi through their official first-run installers; and ARGVUS Ferret when enabled by the `argvus` package. Use the [usage guide](usage/) to list and uninstall ARGVUS-managed external agents.
+The integration supports OpenCode, Codex, Qwen Code and Gemini CLI from Arch packages; Claude Code through Anthropic’s official installer; Antigravity when installed separately; Hermes, Cursor CLI and Kimi through their official first-run installers; and ARGVUS Ferret, installed by the `argvus-ferret` package that this package depends on. Use the [usage guide](usage/) to list and uninstall ARGVUS-managed external agents.
 
 Gemini CLI is part of the Arch `gemini-cli` dependency and appears in the selector when `gemini` is available.

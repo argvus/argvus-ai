@@ -5,7 +5,7 @@ description: Aracıları seçin, görev çubuğu simgesini kontrol edin ve eksik
 
 ## Bir temsilci açın
 
-**SUPER + A** tuşlarına basın, görev çubuğundaki robota tıklayın veya uygulama başlatıcısından bir ajan seçin. ARGVUS Ferret kullanılabiliyorsa kodlama ajanlarından önce listelenir. `curl` ve `bash` mevcutsa Claude Code ilk kullanımda Anthropic’in resmî yükleyicisiyle kurulabilir; **Esc** hiçbir şeyi başlatmadan veya indirmeden seçiciyi kapatır. Seçici, kullanılabilir OpenCode ve Codex çalıştırılabilir kurulumlarını gösterir. Seçici, kullanılabilir OpenCode ve Codex çalıştırılabilir kurulumlarını gösterir.
+**SUPER + A** tuşlarına basın, görev çubuğundaki robota tıklayın veya uygulama başlatıcısından bir ajan seçin. ARGVUS Ferret kullanılabiliyorsa kodlama ajanlarından önce listelenir. Ferret, masaüstü girdisi de dahil olmak üzere `argvus-ferret` paketinden gelir. `curl` ve `bash` mevcutsa Claude Code ilk kullanımda Anthropic’in resmî yükleyicisiyle kurulabilir; **Esc** hiçbir şeyi başlatmadan veya indirmeden seçiciyi kapatır. Seçici, kullanılabilir OpenCode ve Codex çalıştırılabilir kurulumlarını gösterir. Seçici, kullanılabilir OpenCode ve Codex çalıştırılabilir kurulumlarını gösterir.
 
 GTK seçicisinde Ferret seçildiğinde diğer ajanlarla aynı ortalanmış, yüzen Kitty çerçevesinde (1399 × 920) açılır. Dokuz ajan masaüstü girdisi, seçicide gösterilen aynı marka simgelerini kullanır.
 

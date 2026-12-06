@@ -1,6 +1,6 @@
 # ARGVUS Ferret
 
-ARGVUS Ferret offre chat locale con modelli GGUF e Ollama. Installa il pacchetto facoltativo `argvus-ai` per renderlo disponibile nel launcher e nel menu IA.
+ARGVUS Ferret offre chat locale con modelli GGUF e Ollama. Proviene dal pacchetto `argvus-ferret`, da cui dipende il pacchetto facoltativo `argvus-ai`: installando `argvus-ai` si installa anche Ferret e lo si aggiunge al launcher e al menu IA. La voce desktop appartiene al pacchetto `argvus-ferret`.
 
 ```bash
 argvus-ai menu

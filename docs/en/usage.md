@@ -5,7 +5,7 @@ description: Select agents, control the taskbar icon and diagnose missing integr
 
 ## Open an agent
 
-Press **SUPER + A**, click the taskbar robot or choose an agent’s application entry. The selector lists ARGVUS Ferret first when available, followed by coding agents. It lists executable OpenCode and Codex installations. Claude Code is offered for first-use installation through Anthropic’s official installer when `curl` and `bash` are available; **Esc** cancels without launching or downloading anything.
+Press **SUPER + A**, click the taskbar robot or choose an agent’s application entry. The selector lists ARGVUS Ferret first when available, followed by coding agents. ARGVUS Ferret comes from the `argvus-ferret` package, which owns its desktop entry. It lists executable OpenCode and Codex installations. Claude Code is offered for first-use installation through Anthropic’s official installer when `curl` and `bash` are available; **Esc** cancels without launching or downloading anything.
 
 The terminal inherits the caller's working directory; graphical launches usually start from the session's home directory. Start an agent from a project terminal when you need a particular working directory.
 

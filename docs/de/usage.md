@@ -4,7 +4,7 @@ description: Agenten auswählen, das Taskleistensymbol steuern und fehlende Inte
 ---
 ## Einen Agenten öffnen
 
-Drücken Sie **SUPER + A**, klicken Sie auf den Taskleistenroboter oder wählen Sie einen Agenteneintrag im Anwendungsstarter. Wenn verfügbar, steht ARGVUS Ferret vor den Programmieragenten. Claude Code kann beim ersten Start über das offizielle Installationsskript von Anthropic installiert werden, sofern `curl` und `bash` verfügbar sind. **Esc** schließt die Auswahl, ohne einen Agenten zu starten oder herunterzuladen. Der Selektor zeigt verfügbare ausführbare Installationen von OpenCode und Codex an. Der Selektor zeigt verfügbare ausführbare Installationen von OpenCode und Codex an.
+Drücken Sie **SUPER + A**, klicken Sie auf den Taskleistenroboter oder wählen Sie einen Agenteneintrag im Anwendungsstarter. Wenn verfügbar, steht ARGVUS Ferret vor den Programmieragenten. ARGVUS Ferret stammt aus dem Paket `argvus-ferret`, das den Desktop-Eintrag bereitstellt. Claude Code kann beim ersten Start über das offizielle Installationsskript von Anthropic installiert werden, sofern `curl` und `bash` verfügbar sind. **Esc** schließt die Auswahl, ohne einen Agenten zu starten oder herunterzuladen. Der Selektor zeigt verfügbare ausführbare Installationen von OpenCode und Codex an. Der Selektor zeigt verfügbare ausführbare Installationen von OpenCode und Codex an.
 
 Das Terminal übernimmt das Arbeitsverzeichnis des Aufrufers; grafische Starts beginnen normalerweise im Heimatverzeichnis der Sitzung. Starten Sie einen Agenten von einem Projektterminal aus, wenn Sie ein bestimmtes Arbeitsverzeichnis benötigen.
 

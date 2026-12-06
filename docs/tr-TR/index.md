@@ -17,6 +17,6 @@ The The The The The The The The `ai` katalog tüm 18'de sağlanmaktadır. ARGVUS
 
 ## Desteklenen aracılar
 
-Bu entegrasyon Arch paketlerindeki OpenCode, Codex, Qwen Code ve Gemini CLI’yi; Anthropic’in resmî yükleyicisiyle Claude Code’u; ayrı kurulduğunda Antigravity’yi; ilk çalıştırmada resmî yükleyicileri kullanan Hermes, Cursor CLI ve Kimi’yi ve `argvus` paketi etkinleştirdiğinde ARGVUS Ferret’i destekler. ARGVUS tarafından yönetilen harici ajanları listeleme ve kaldırma hakkında bilgi için [kullanım kılavuzuna](usage/) bakın.
+Bu entegrasyon Arch paketlerindeki OpenCode, Codex, Qwen Code ve Gemini CLI’yi; Anthropic’in resmî yükleyicisiyle Claude Code’u; ayrı kurulduğunda Antigravity’yi; ilk çalıştırmada resmî yükleyicileri kullanan Hermes, Cursor CLI ve Kimi’yi ve bu paketin bağımlı olduğu `argvus-ferret` paketiyle kurulan ARGVUS Ferret’i destekler. ARGVUS tarafından yönetilen harici ajanları listeleme ve kaldırma hakkında bilgi için [kullanım kılavuzuna](usage/) bakın.
 
 Gemini CLI, Arch `gemini-cli` bağımlılığıyla sağlanır ve `gemini` komutu varsa seçicide görünür.

@@ -11,7 +11,7 @@ Trên Arch Linux với các kho ARGVUS được cấu hình, một khi `argvus-a
 sudo pacman -S argvus-ai
 ```
 
-Gói yêu cầu `argvus`, `bash`, `kitty`, `jq`, `curl`, `opencode`, `openai-codex`, `qwen-code` và `gemini-cli`.
+Gói yêu cầu `argvus`, `argvus-ferret`, `bash`, `kitty`, `jq`, `curl`, `opencode`, `openai-codex`, `qwen-code` và `gemini-cli`.
 
 ## Tích hợp máy tính để bàn
 
