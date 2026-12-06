@@ -5,7 +5,7 @@ description: Selecione agentes, controle o ícone da taskbar e diagnostique inte
 
 ## Abrir um agente
 
-Pressione **SUPER + A**, clique no robô da taskbar ou escolha uma entrada de agente no lançador de aplicativos. O seletor oferece instalações executáveis de OpenCode/Codex e oferece Claude Code para instalação no primeiro uso quando o mise está disponível. **Esc** cancela sem abrir agentes nem baixar nada.
+Pressione **SUPER + A**, clique no robô da taskbar ou escolha um agente no lançador de aplicativos. Quando disponível, o ARGVUS Ferret aparece antes dos agentes de programação. Claude Code pode ser instalado no primeiro uso pelo instalador oficial da Anthropic, se `curl` e `bash` estiverem disponíveis; **Esc** cancela sem iniciar ou baixar nada. O seletor mostra as instalações executáveis disponíveis do OpenCode e do Codex. O seletor mostra as instalações executáveis disponíveis do OpenCode e do Codex.
 
 O terminal herda o diretório de trabalho de quem o chamou; aberturas gráficas normalmente começam no diretório pessoal da sessão. Inicie o agente pelo terminal de um projeto quando precisar de um diretório específico.
 
@@ -32,7 +32,7 @@ argvus-ai uninstall
 
 Se o atalho continuar usando a combinação antiga, confira o override pessoal na página de atalhos do Control Center; os padrões do pacote não o sobrescrevem. Se o robô desaparecer após aplicar a aparência, atualize `argvus-appearance` e regenere/aplique os ajustes da taskbar. Evite editar arquivos Taskbar/Lua gerados diretamente.
 
-Se a instalação do Claude falhar, confira os erros no terminal, o acesso à rede e a versão do mise; depois selecione Claude novamente. As consultas mise são feitas a partir do diretório pessoal para evitar a seleção de outra ferramenta pela configuração de um projeto. O wrapper não exige shims mise no PATH gráfico. OpenCode/Codex são descobertos pelo PATH gráfico, sem aliases ou scripts de inicialização interativos.
+Se a instalação do Claude falhar, confira o erro no terminal e a conexão de rede e selecione Claude novamente. O instalador oficial é executado como seu usuário e coloca `claude` em `~/.local/bin/claude`; o lançador adiciona esse diretório ao PATH do processo iniciado sem alterar arquivos de inicialização do shell. OpenCode e Codex são descobertos pelo PATH da sessão gráfica, sem aliases de shell nem scripts interativos de inicialização.
 
 Voltar para [Agentes de IA](/pt/docs/argvus-ai/).
 

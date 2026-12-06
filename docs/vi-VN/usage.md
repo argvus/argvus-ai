@@ -5,7 +5,7 @@ description: Chọn tác nhân, điều khiển biểu tượng thanh tác vụ 
 
 ## Mở một tác nhân
 
-Nhấn **SUPER + A**, nhấp vào rô-bốt trên thanh tác vụ hoặc chọn mục ứng dụng của một tác nhân. Bộ chọn cung cấp các cài đặt OpenCode/Codex có thể thực thi và cung cấp Claude Code cho cài đặt lần đầu khi mise tồn tại. **Esc** hủy mà không khởi chạy hoặc tải xuống bất cứ thứ gì.
+Nhấn **SUPER + A**, nhấp vào biểu tượng robot trên thanh tác vụ hoặc chọn mục tác nhân trong trình khởi chạy ứng dụng. Khi khả dụng, ARGVUS Ferret xuất hiện trước các tác nhân lập trình. Claude Code có thể được cài đặt lần đầu qua trình cài đặt chính thức của Anthropic nếu có `curl` và `bash`; **Esc** đóng bộ chọn mà không khởi chạy hoặc tải xuống gì. Bộ chọn hiển thị các tệp thực thi OpenCode và Codex hiện có. Bộ chọn hiển thị các tệp thực thi OpenCode và Codex hiện có.
 
 Thiết bị đầu cuối kế thừa thư mục làm việc của người gọi; khởi chạy đồ họa thường bắt đầu từ thư mục chính của phiên. Bắt đầu một tác nhân từ thiết bị đầu cuối của dự án khi bạn cần một thư mục làm việc cụ thể.
 
@@ -25,7 +25,7 @@ argvus-ai launch claude
 
 `list` chỉ báo cáo các tác nhân đã cài đặt. `status` xuất JSON của Taskbar, trong khi `status --check` báo cáo liệu có tùy chọn menu đã cài đặt hoặc có thể cài đặt thông qua trạng thái thoát của nó. Chỉ việc chọn/khởi chạy Claude mới có thể bắt đầu cài đặt; `run-claude` là điểm vào terminal nội bộ.
 
-Nếu phím tắt vẫn sử dụng tổ hợp cũ, hãy kiểm tra ghi đè cá nhân của phím tắt đó trong trang phím tắt của Trung tâm Kiểm soát; mặc định được đóng gói không ghi đè lên nó. Nếu rô-bốt biến mất sau khi áp dụng cài đặt giao diện, hãy cập nhật `argvus-appearance` và tạo lại/áp dụng cài đặt trên thanh tác vụ. Tránh chỉnh sửa được tạo Taskbar/Luatập tin trực tiếp. Nếu cài đặt Claude thất bại, hãy kiểm tra lỗi trên thiết bị đầu cuối, truy cập mạng và phiên bản mise đã cài đặt, sau đó chọn lại Claude. Truy vấn mise chạy từ nhà nên cấu hình dự án sẽ không chọn công cụ khác. Trình bao bọc không yêu cầu miếng chêm mise trong đồ họa PATH. Phát hiện OpenCode/Codex sử dụng đồ họa PATH, không sử dụng bí danh shell hoặc script khởi động tương tác.
+Nếu cài đặt Claude không thành công, hãy kiểm tra lỗi trong terminal và kết nối mạng, rồi chọn lại Claude. Trình cài đặt chính thức chạy với tư cách người dùng của bạn và đặt `claude` tại `~/.local/bin/claude`; trình khởi chạy thêm thư mục đó vào PATH của tiến trình được mở mà không sửa tệp khởi động shell. OpenCode và Codex được tìm thấy qua PATH của phiên đồ họa, không dùng bí danh shell hoặc tập lệnh khởi động tương tác.
 
 Quay lại [AI Agents](/docs/argvus-ai/). Các tác nhân
 

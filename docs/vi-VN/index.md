@@ -11,12 +11,14 @@ OpenCode và Codex được cài đặt dưới dạng gói phụ thuộc. Mã C
 
 Đọc [Cài đặt](/docs/argvus-ai/installation/) và [Cách sử dụng và khắc phục sự cố](/docs/argvus-ai/usage/).
 
+Khi khả dụng, ARGVUS Ferret xuất hiện đầu tiên trong menu tác nhân AI, trước các tác nhân lập trình.
+
 ## Ngôn ngữ
 
 Hạt `ai` Danh mục được cung cấp trong tất cả 18 ARGVUS Ngôn ngữ giao diện và sử dụng các ngôn ngữ chia sẻ `argvus i18n` Chọn lọc và phản công tiếng Anh. Ngôn ngữ giao diện đã chọn được cất giữ như `ARGVUS_LANGUAGE` trong người dùng `locale.conf`; hệ thống khu vực địa phương vẫn còn tách biệt. Các bản dịch được cài đặt làm dữ liệu mà không cần ghi cấu hình người dùng.
 
 ## Đại lý được hỗ trợ
 
-Tích hợp này hỗ trợ OpenCode, Codex và Qwen Code có trong gói; Claude Code thông qua mise; Antigravity nếu được cài riêng; cùng Hermes, Cursor CLI và Kimi được cài bằng trình cài đặt chính thức khi chạy lần đầu. Xem [hướng dẫn sử dụng](usage/) để biết cách liệt kê và gỡ cài đặt các tác nhân bên ngoài do ARGVUS quản lý.
+Claude Code được cài đặt khi chọn lần đầu bằng trình cài đặt chính thức của Anthropic (`https://claude.ai/install.sh`). Trình cài đặt chạy với tư cách người dùng hiện tại và đặt tệp thực thi gốc tại `~/.local/bin/claude`; cài gói, kiểm tra trạng thái hoặc hủy bộ chọn sẽ không tải xuống. Gói không cấu hình tài khoản, khóa API hoặc gói đăng ký; hãy làm theo yêu cầu xác thực của tác nhân đã chọn.
 
 Gemini CLI được cung cấp qua phụ thuộc Arch `gemini-cli` và xuất hiện trong bộ chọn khi lệnh `gemini` khả dụng.

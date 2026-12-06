@@ -13,7 +13,7 @@ sudo pacman -S argvus-ai
 
 Para uma versão local ainda não publicada, execute `make validate` e `make build` no repositório-fonte de `argvus-ai` e instale o `.pkg.tar.zst` gerado em `build/dist/` com `sudo pacman -U /caminho/do/pacote.pkg.tar.zst`. O Pacman precisa conseguir resolver as dependências, incluindo o pacote principal `argvus`.
 
-O pacote requer `argvus`, `kitty`, `jq`, `mise`, `opencode` e `openai-codex`; no Arch, `bash` fornece `/bin/sh`. OpenCode usa `opencode`, enquanto o pacote `openai-codex` fornece `codex`.
+O pacote requer `argvus`, `bash`, `kitty`, `jq`, `curl`, `opencode`, `openai-codex`, `qwen-code` e `gemini-cli`.
 
 ## Integração com o desktop
 
@@ -23,7 +23,7 @@ O projetor atualizado de `argvus-appearance` preserva o módulo na taskbar e res
 
 ## Claude Code no primeiro uso
 
-Selecione Claude Code no seletor GTK ou no lançador de aplicativos. O terminal ARGVUS abre e executa `mise install claude` como seu usuário, caso nenhuma versão instalada seja encontrada. O primeiro download exige rede. O wrapper resolve o executável instalado e adiciona seu diretório ao PATH do processo iniciado; não edita arquivos de inicialização do shell nem instala como root. As próximas aberturas reutilizam a instalação.
+O Claude Code é instalado na primeira seleção pelo instalador oficial da Anthropic (`https://claude.ai/install.sh`). Ele é executado como o usuário atual e instala o executável nativo em `~/.local/bin/claude`; instalar o pacote, consultar o status ou cancelar o seletor não inicia o download.
 
 ## Remover
 
@@ -31,7 +31,7 @@ Selecione Claude Code no seletor GTK ou no lançador de aplicativos. O terminal 
 sudo pacman -R argvus-ai
 ```
 
-O módulo Lua e as entradas de aplicativos pertencentes ao pacote são removidos, e o módulo da taskbar fica oculto quando o helper está ausente. A configuração padrão do Hyprland recarrega para remover o bind. Ferramentas mise, configurações e credenciais do usuário são preservadas. Esse comando não remove automaticamente as dependências dos agentes.
+Os dados, as configurações e as credenciais dos agentes pertencentes ao usuário são preservados.
 
 A dependência `qwen-code` fornece o executável `qwen`.
 

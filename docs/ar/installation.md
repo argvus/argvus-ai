@@ -11,17 +11,13 @@ description:                               .ﻞﻴﻛﻭ ﻞﻛ ﺪﻳﻭﺰﺗ 
 sudo pacman -S argvus-ai
 ```
 
-تتطلب الحزمة argvus sudo pacman -U /path/to/package.pkg.tar.zst build/dist/ .pkg.tar.zst argvus-ai make build `make validate` `make build` `argvus-ai` `.pkg.tar.zst` `build/dist/` `sudo pacman -U /path/to/package.pkg.tar.zst` `argvus` `argvus`، `kitty`، `jq`، `mise`، `opencode` و`openai-codex`؛ يوفر Arch `/bin/sh` من خلال `bash`. OpenCode يعمل كـ `opencode`، وتوفر الحزمة `openai-codex` `codex` mise تثبيت claude argvus-المظهر argvus-ai argvus-شريط المهام `argvus-hyprland` `argvus-shell` `argvus-ai` `argvus-appearance` `mise install claude` .
+تتطلب الحزمة `argvus` و`bash` و`kitty` و`jq` و`curl` و`opencode` و`openai-codex` و`qwen-code` و`gemini-cli`.
 
 ##                                                               ﺐﺘﻜﻤﻟﺍ ﺢﻄﺳ ﻞﻣﺎﻜﺗ
-
-
 
 Claude ﺩﻮﻛ . ءﻼ﻿ﻛﻮﻟﺍ ﺖﺒﺜﻳ ﻻ﻿
 
 ## ﻝﻭﻷ﻿ﺍ ﻡﺍﺪﺨﺘﺳﻻ﻿ﺍ ﺪﻨﻋ
-
-
 
 ## إزالة
 
@@ -32,3 +28,7 @@ sudo pacman -R argvus-ai
 لا تقوم حزمة ARGVUS AI بتثبيت عوامل خارجية في وقت تثبيت الحزمة. تثبيت Hermes وCursor CLI وKimi عند الإطلاق الأول؛ تظل بيانات المستخدم الخاصة بهم خارج الحزمة. راجع دليل الاستخدام للحصول على تعليمات الإزالة.
 
 تُثبّت حزمة `gemini-cli` من Arch Extra كاعتمادية لـ `argvus-ai`؛ ولا يلزم تثبيت منفصل عبر npm.
+
+## Claude Code عند الاستخدام الأول
+
+يُثبَّت Claude Code عند اختياره أول مرة باستخدام أداة Anthropic الرسمية (`https://claude.ai/install.sh`). تعمل الأداة بصلاحيات المستخدم الحالي وتثبّت الملف التنفيذي الأصلي في `~/.local/bin/claude`؛ ولا يؤدي تثبيت الحزمة أو فحص الحالة أو إلغاء المحدد إلى تنزيله.

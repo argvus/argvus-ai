@@ -13,7 +13,7 @@ sudo pacman -S argvus-ai
 
 For an unpublished local build, run `make validate` and `make build` in the `argvus-ai` source repository, then install the resulting `.pkg.tar.zst` from `build/dist/` with `sudo pacman -U /path/to/package.pkg.tar.zst`. Pacman must be able to resolve its dependencies, including the master `argvus` package.
 
-The package requires `argvus`, `kitty`, `jq`, `mise`, `opencode` and `openai-codex`; Arch provides `/bin/sh` through `bash`. OpenCode runs as `opencode`, and the `openai-codex` package provides `codex`.
+The package requires `argvus`, `bash`, `kitty`, `jq`, `curl`, `opencode`, `openai-codex`, `qwen-code` and `gemini-cli`.
 
 ## Desktop integration
 
@@ -23,7 +23,7 @@ The updated `argvus-appearance` projector preserves the taskbar module and respe
 
 ## Claude Code on first use
 
-Select Claude Code from the GTK selector or application launcher. The ARGVUS terminal opens and runs `mise install claude` as your regular user if no installed version is found. Network access is needed for this first installation. The wrapper resolves the installed executable and adds its directory to the launched process PATH; it does not edit shell startup files or install as root. Later launches reuse the installation.
+Claude Code installs on first selection through Anthropic’s official installer (`https://claude.ai/install.sh`). It runs as the current user and installs the native executable at `~/.local/bin/claude`; package installation, status checks, and cancelled menus do not download it.
 
 ## Remove
 
@@ -31,7 +31,7 @@ Select Claude Code from the GTK selector or application launcher. The ARGVUS ter
 sudo pacman -R argvus-ai
 ```
 
-The package-owned Lua module and desktop entries are removed, and the taskbar module hides when its helper is absent. The standard Hyprland configuration autoreloads to remove the bind. User-owned mise tools, agent settings and credentials are retained. Pacman does not automatically remove the agent dependencies with this command.
+The package-owned Lua module and desktop entries are removed, and the taskbar module hides when its helper is absent. The standard Hyprland configuration autoreloads to remove the bind. User-owned agent settings and credentials are retained. Pacman does not automatically remove agent dependencies with this command.
 
 The `qwen-code` dependency provides the `qwen` executable.
 

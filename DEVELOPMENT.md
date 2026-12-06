@@ -239,9 +239,11 @@ Optionally regenerate the changelog with `make changelog` (requires
 
 See also [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution workflow.
 
-## Claude installation on first launch
+## Claude installation on first selection
 
-There is no package .install or user service. launch claude opens the native terminal with argvus-ai run-claude; that internal command refuses root, resolves the installed mise version, runs mise install claude from HOME only if missing, validates the executable, prepends its directory to PATH and execs it. A subshell confines the installation working directory so project cwd is retained. list/status/menu are read-only; the menu includes Claude as installable whenever mise exists. Runtime catalogs describe installation failures. Tests stub both installation and terminal execution without downloading agents.
+There is no package `.install` hook or user service for Claude. Selecting Claude opens the ARGVUS terminal and dispatches the internal `argvus-ai run-claude` action. The wrapper refuses to install as root. If `~/.local/bin/claude` is absent, it downloads Anthropic's official `https://claude.ai/install.sh` script to a temporary file and runs it with `bash` as the current user. It then validates the native executable, adds its directory to the launched process's `PATH`, and execs Claude. The caller's working directory is retained.
+
+`list`, `status` and menu queries do not install agents. The menu offers Claude for first-use installation when `curl` and `bash` are available. Runtime catalogs report installer failures. `tests/test_launcher.py` stubs the installer download and terminal execution; it does not download agents during tests.
 
 ## ARGVUS Ferret
 

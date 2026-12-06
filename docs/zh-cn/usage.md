@@ -4,7 +4,7 @@ description: 选择代理，控制任务栏图标并诊断缺失的集成。
 ---
 ## 打开代理
 
-按 **SUPER + A**，点击任务栏上的机器人或选择代理的应用入口。选择器提供可执行的 OpenCode/Codex 安装，并在首次使用时提供 Claude Code 安装，当 mise 存在时。**Esc** 可以取消，而不会启动或下载任何内容。
+按 **SUPER + A**、点击任务栏机器人，或在应用启动器中选择代理。ARGVUS Ferret 可用时会排在编程代理之前。如果系统中有 `curl` 和 `bash`，Claude Code 可在首次使用时通过 Anthropic 官方安装程序安装；按 **Esc** 会关闭选择器，不会启动或下载任何内容。 选择器会显示可用的 OpenCode 和 Codex 可执行程序。 选择器会显示可用的 OpenCode 和 Codex 可执行程序。
 
 终端会继承调用者的工作目录；图形界面启动通常从会话的主目录开始。当你需要特定的工作目录时，请从项目终端启动代理。
 
@@ -27,7 +27,7 @@ argvus-ai launch claude
 
 如果快捷方式仍然使用旧的组合键，请在控制中心的键盘快捷键页面检查其个人覆盖；打包的默认设置不会覆盖它。如果在应用外观设置后机器人消失，请更新 `argvus-appearance` 并重新生成/应用任务栏设置。避免直接编辑生成的 Taskbar/Lua 文件。
 
-如果 Claude 安装失败，请检查终端错误、网络访问情况以及已安装的 mise 版本，然后再次选择 Claude。mise 查询从主目录运行，因此特定项目的配置不会选择不同的工具。图形界面的 PATH 中不需要 mise shims。OpenCode/Codex 发现使用图形界面 PATH，而不使用 shell 别名或交互式启动脚本。
+如果 Claude 安装失败，请检查终端错误和网络连接，然后重新选择 Claude。官方安装程序以当前用户身份运行，并将 `claude` 放在 `~/.local/bin/claude`；启动器会将该目录加入所启动进程的 PATH，而不会修改 shell 启动文件。 OpenCode 和 Codex 从图形会话的 PATH 中查找，不使用 shell 别名或交互式启动脚本。
 
 返回 [AI Agents](/docs/argvus-ai/)。
 

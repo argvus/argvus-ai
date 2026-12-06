@@ -6,9 +6,11 @@ description: ARGVUS 바탕화면에서 프로그래밍 에이전트를 엽니다
 
 선택기는 **SUPER + A**를 눌러 열거나, 작업 표시줄에서 마이크와 오디오 컨트롤 옆의 **nf-md-robot**을 클릭하여 열 수 있습니다. 또한 애플리케이션 런처에서 개별 에이전트를 선택할 수도 있습니다.
 
-OpenCode와 Codex는 패키지 의존성으로 설치됩니다. Claude Code는 사용자가 처음 선택할 때만 mise로 설치됩니다. 패키지를 설치하거나 선택기를 열거나 취소하거나 상태를 확인해도 Claude는 다운로드되지 않습니다. 이 패키지는 계정, API 키 또는 구독을 설정하지 않으며, 선택한 에이전트의 인증 안내를 따르십시오.
+Claude Code는 처음 선택할 때 Anthropic 공식 설치 프로그램(`https://claude.ai/install.sh`)으로 설치됩니다. 현재 사용자 권한으로 실행되어 네이티브 실행 파일을 `~/.local/bin/claude`에 설치합니다. 패키지 설치, 상태 확인, 선택기 취소는 다운로드를 실행하지 않습니다. 패키지는 계정, API 키 또는 구독을 설정하지 않습니다. 선택한 에이전트의 인증 안내를 따르세요.
 
 [설치](/docs/argvus-ai/installation/) 및 [사용법 및 문제 해결](/docs/argvus-ai/usage/)를 읽으십시오.
+
+ARGVUS Ferret을 사용할 수 있으면 AI 에이전트 메뉴에서 코딩 에이전트보다 먼저 표시됩니다.
 
 ## 언어
 
@@ -16,6 +18,6 @@ OpenCode와 Codex는 패키지 의존성으로 설치됩니다. Claude Code는 �
 
 ## 지원되는 에이전트
 
-이 통합은 패키지로 제공되는 OpenCode, Codex, Qwen Code와 mise를 통해 설치하는 Claude Code를 지원합니다. Antigravity는 별도로 설치해야 하며, Hermes, Cursor CLI, Kimi는 처음 실행할 때 공식 설치 프로그램을 통해 설치됩니다. ARGVUS가 관리하는 외부 에이전트의 목록을 확인하고 제거하는 방법은 [사용 안내서](usage/)를 참조하세요.
+이 통합은 Arch 패키지의 OpenCode, Codex, Qwen Code, Gemini CLI와 Anthropic 공식 설치 프로그램을 통한 Claude Code를 지원합니다. 별도로 설치한 Antigravity, 첫 실행 시 공식 설치 프로그램을 사용하는 Hermes, Cursor CLI, Kimi, 그리고 `argvus` 패키지에서 활성화한 ARGVUS Ferret도 지원합니다. ARGVUS가 관리하는 외부 에이전트의 목록 및 제거 방법은 [사용 안내](usage/)를 참조하세요.
 
 Gemini CLI는 Arch `gemini-cli` 의존성으로 제공되며 `gemini` 명령을 사용할 수 있으면 선택기에 표시됩니다.

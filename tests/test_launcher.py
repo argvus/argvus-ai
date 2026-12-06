@@ -15,15 +15,17 @@ class Launcher(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory(dir="/tmp/argvus")
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        self.env = dict(os.environ, HOME=str(self.root), PATH=str(self.root), ARGVUS_SYSTEM_CONFIG=str(self.root), LOG=str(self.root / "log"), ARGVUS_AI_CLAUDE_EXECUTABLE=str(self.root / "claude"))
+        self.env = dict(os.environ, HOME=str(self.root), PATH=str(self.root), ARGVUS_SYSTEM_CONFIG=str(self.root), LOG=str(self.root / "log"))
         self.stub("argvus", 'if [ "$1" = ferret ] && [ "${2:-}" = --help ]; then exit "${FERRET_UNSUPPORTED:-1}"; fi; if [ "$1" = mind ] && [ "${2:-}" = --help ]; then exit "${MIND_UNSUPPORTED:-1}"; fi; if [ "$1" = prompt ] && [ "${2:-}" = --help ]; then exit "${PROMPT_UNSUPPORTED:-0}"; fi; if [ "$1" = i18n ]; then /usr/bin/printf "%s" "${TRANSLATION:-$4}"; exit 0; fi; /usr/bin/printf "%s\\n" "$@" > "$LOG"; exit "${TERMINAL_STATUS:-0}"')
 
         (self.root / "jq").symlink_to(shutil.which("jq"))
         self.stub("id", 'echo "${FAKE_UID:-1000}"')
-        self.stub("mise", 'printf "%s|%s\\n" "$PWD" "$*" >> "$HOME/mise-log"; case "$1" in ls) if [ -x "$HOME/claude" ]; then printf \'[{"version":"1","installed":true}]\'; else printf \'[]\'; fi ;; which) printf "%s\\n" "$HOME/claude" ;; install) exit "${INSTALL_STATUS:-0}" ;; *) exit 99 ;; esac')
+        self.native = self.root / ".local/bin/claude"
+        self.stub("mise", 'echo called > "$HOME/mise-log"; exit 99')
 
     def stub(self, name, body="exit 0"):
-        path = self.root / name
+        path = self.native if name == "claude" else self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("#!/bin/sh\n" + body + "\n")
         path.chmod(0o755)
 
@@ -42,7 +44,7 @@ class Launcher(unittest.TestCase):
         for commands in [(), ("opencode",), ("codex",), ("claude",), ("opencode", "codex", "claude"), ("agy",), ("qwen",), ("gemini",)]:
             with self.subTest(commands=commands):
                 for name in ("opencode", "codex", "claude", "agy", "qwen", "gemini"):
-                    (self.root / name).unlink(missing_ok=True)
+                    (self.native if name == "claude" else self.root / name).unlink(missing_ok=True)
                 for name in commands:
                     self.stub(name)
                 result = self.run_helper("list")
@@ -126,7 +128,6 @@ class Launcher(unittest.TestCase):
         self.assertTrue((self.root / "agent").exists())
 
     def test_menu_without_agents_still_offers_prompt(self):
-        (self.root / "mise").unlink()
         self.assertEqual(self.run_helper("menu").returncode, 0)
         self.assertEqual((self.root / "log").read_text().splitlines(), ["ai-agents", "--selector", "prompt"])
 
@@ -135,7 +136,7 @@ class Launcher(unittest.TestCase):
         self.stub("gemini")
         self.assertEqual(self.run_helper("menu").returncode, 0)
         self.assertEqual((self.root / "log").read_text().splitlines(), [
-            "ai-agents", "--selector", "prompt", "opencode", "gemini", "claude",
+            "ai-agents", "--selector", "prompt", "opencode", "gemini",
         ])
         self.env["TERMINAL_STATUS"] = "2"
         self.assertEqual(self.run_helper("menu").returncode, 1)
@@ -144,7 +145,7 @@ class Launcher(unittest.TestCase):
         self.stub("codex")
         self.assertEqual(self.run_helper("menu", "--tui").returncode, 0)
         self.assertEqual((self.root / "log").read_text().splitlines(), [
-            "ai-agents", "--tui", "--selector", "prompt", "codex", "claude",
+            "ai-agents", "--tui", "--selector", "prompt", "codex",
         ])
 
     def test_prompt_launch_and_listing(self):
@@ -158,7 +159,7 @@ class Launcher(unittest.TestCase):
         self.stub("opencode")
         self.assertEqual(self.run_helper("menu").returncode, 0)
         self.assertEqual((self.root / "log").read_text().splitlines(), [
-            "ai-agents", "--selector", "opencode", "claude",
+            "ai-agents", "--selector", "opencode",
         ])
         self.assertNotIn("prompt", self.run_helper("list", "--all").stdout.splitlines())
 
@@ -174,16 +175,15 @@ class Launcher(unittest.TestCase):
     def test_removed_and_nonexecutable(self):
         self.stub("claude")
         self.assertIn("claude", self.run_helper("list").stdout)
-        (self.root / "claude").unlink()
+        self.native.unlink()
         self.assertEqual(self.run_helper("run-claude").returncode, 1)
         self.stub("claude")
-        (self.root / "claude").chmod(0o644)
+        self.native.chmod(0o644)
         self.assertNotIn("claude", self.run_helper("list").stdout)
 
 
 
     def test_status(self):
-        (self.root / "mise").unlink()
         self.assertEqual(self.run_helper("status", "--check").returncode, 0)
         self.assertTrue(json.loads(self.run_helper("status").stdout)["text"])
         self.stub("opencode")
@@ -204,32 +204,44 @@ class Launcher(unittest.TestCase):
 
     def test_queries_never_use_mise(self):
         self.stub("claude")
+        self.assertIn("claude", self.run_helper("list").stdout.splitlines())
+        self.assertEqual(self.run_helper("menu").returncode, 0)
+        self.assertIn("claude", (self.root / "log").read_text().splitlines())
         for args in [("list",), ("status",), ("menu",), ("launch", "claude")]:
             self.run_helper(*args)
-        self.assertNotIn("install ", (self.root / "mise-log").read_text())
+        self.assertFalse((self.root / "mise-log").exists())
 
 
     def test_first_launch_install_and_path(self):
         template = self.root / "agent-template"
         template.write_text('#!/bin/sh\nprintf "%s" "$PATH" > "$LOG"\n')
         template.chmod(0o755)
-        original = (self.root / "mise").read_text()
-        (self.root / "mise").write_text(original.replace('install) exit "${INSTALL_STATUS:-0}"', 'install) [ "${INSTALL_STATUS:-0}" = 0 ] || exit "$INSTALL_STATUS"; /usr/bin/cp "$HOME/agent-template" "$HOME/claude"'))
-        result = self.run_helper("run-claude")
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn(str(self.root) + "|install claude", (self.root / "mise-log").read_text())
-        self.assertTrue((self.root / "log").read_text().startswith(str(self.root) + ":"))
-        (self.root / "mise-log").unlink()
+        self.native.parent.mkdir(parents=True)
+        for tool in ("mktemp", "bash", "rm"):
+            (self.root / tool).symlink_to(shutil.which(tool))
+        self.stub("curl", """[ "$1" = -fsSL ] && [ "$2" = https://claude.ai/install.sh ] && [ "$3" = -o ] || exit 2
+echo '/usr/bin/cp "$HOME/agent-template" "$HOME/.local/bin/claude"' > "$4" """)
+        legacy = self.root / "claude"
+        legacy.write_text("#!/bin/sh\nexit 42\n")
+        legacy.chmod(0o755)
+        self.assertNotIn("claude", self.run_helper("list").stdout.splitlines())
         self.assertEqual(self.run_helper("run-claude").returncode, 0)
-        self.assertNotIn("install ", (self.root / "mise-log").read_text())
-
-    def test_install_failure_and_root(self):
-        self.env["INSTALL_STATUS"] = "8"
+        self.assertEqual(legacy.read_text(), "#!/bin/sh\nexit 42\n")
+        self.assertTrue((self.root / "log").read_text().startswith(str(self.native.parent) + ":"))
+        self.stub("curl", "exit 99")
+        self.assertEqual(self.run_helper("run-claude").returncode, 0)
+        self.native.unlink()
+        self.assertNotEqual(self.run_helper("run-claude").returncode, 0)
+        self.stub("curl", """echo 'exit 8' > "$4" """)
         self.assertEqual(self.run_helper("run-claude").returncode, 8)
+        self.stub("curl", """echo 'exit 0' > "$4" """)
+        self.assertNotEqual(self.run_helper("run-claude").returncode, 0)
         self.env["FAKE_UID"] = "0"
         self.assertEqual(self.run_helper("run-claude").returncode, 1)
 
     def test_uninstalled_claude_can_be_selected(self):
+        self.stub("curl")
+        self.stub("bash")
         self.assertEqual(self.run_helper("menu").returncode, 0)
         self.assertIn("--selector\nprompt\nclaude\n", (self.root / "log").read_text())
         self.assertFalse((self.root / "mise-log").exists())

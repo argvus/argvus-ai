@@ -6,9 +6,11 @@ description: 从 ARGVUS 桌面打开编程代理。
 
 通过 **SUPER + A** 打开选择器，或者点击任务栏中麦克风和音频控制旁的 **nf-md-robot**。你也可以在应用启动器中选择单个代理。
 
-OpenCode 和 Codex 已作为软件包依赖安装。Claude Code 仅在你首次选择时，以你的用户身份通过 mise 安装。安装软件包、打开/取消选择器或检查状态时，从不会下载 Claude。该软件包不会配置账户、API 密钥或订阅；请按照所选代理的身份验证提示操作。
+首次选择 Claude Code 时，会通过 Anthropic 官方安装程序（`https://claude.ai/install.sh`）进行安装。安装程序以当前用户身份运行，并将原生可执行文件安装到 `~/.local/bin/claude`；安装软件包、检查状态或取消选择器都不会触发下载。 软件包不会配置账户、API 密钥或订阅；请按照所选代理的身份验证提示操作。
 
 阅读 [Installation](/docs/argvus-ai/installation/) 和 [Usage and troubleshooting](/docs/argvus-ai/usage/)。
+
+如果 ARGVUS Ferret 可用，它会在 AI 代理菜单中排在编程代理之前。
 
 ## 语言
 
@@ -16,6 +18,6 @@ OpenCode 和 Codex 已作为软件包依赖安装。Claude Code 仅在你首次�
 
 ## 支持代理
 
-此集成支持软件包提供的 OpenCode、Codex 和 Qwen Code，通过 mise 安装的 Claude Code，单独安装后使用的 Antigravity，以及首次启动时通过官方安装程序安装的 Hermes、Cursor CLI 和 Kimi。有关如何查看 ARGVUS 管理的外部代理列表并卸载它们，请参阅[使用指南](usage/)。
+此集成支持 Arch 软件包中的 OpenCode、Codex、Qwen Code 和 Gemini CLI；通过 Anthropic 官方安装程序安装 Claude Code；单独安装后使用 Antigravity；首次启动时通过官方安装程序安装 Hermes、Cursor CLI 和 Kimi；以及由 `argvus` 软件包启用的 ARGVUS Ferret。 有关如何查看和卸载由 ARGVUS 管理的外部代理，请参阅[使用指南](usage/)。
 
 Gemini CLI 由 Arch 依赖包 `gemini-cli` 提供，`gemini` 命令可用时会显示在选择器中。

@@ -15,13 +15,11 @@ sudo pacman -S argvus-ai
 
 ## ﻦﺸﯾﺮﮕﯿﭩﻧﺍ ﭖﺎﭨ ﮏﺴﯾﮈ
 
-
-
 Claude Code ۔ﮯﺗﻮﮨ ﮟﯿﮩﻧ
 
 ## ﺮﭘ ﻝﺎﻤﻌﺘﺳﺍ ﮧﺒﺗﺮﻣ ﯽﻠﮩﭘ
 
-Select Claude Code from the GTK selector or application launcher. The ARGVUS terminal opens and runs  `make validate` `make build`   `argvus-ai`  `.pkg.tar.zst`  `build/dist/`  `sudo pacman -U /path/to/package.pkg.tar.zst`  openai-codex  opencode  bash  /bin/sh  openai-codex  opencode  mise  jq  `argvus`  `argvus`  `kitty`  `jq`  `mise` `opencode`  `openai-codex`  `/bin/sh`  `bash`  `opencode`  `openai-codex`  `codex`  `argvus-hyprland`  `argvus-shell`   `argvus-ai`  `argvus-appearance`  make validate `mise install claude` as your regular user if no installed version is found. Network access is needed for this first installation. The wrapper resolves the installed executable and adds its directory to the launched process PATH; it does not edit shell startup files or install as root. Later launches reuse the installation.
+پیکیج کے لیے `argvus`، `bash`، `kitty`، `jq`، `curl`، `opencode`، `openai-codex`، `qwen-code` اور `gemini-cli` درکار ہیں۔
 
 ## ہٹا دیں۔
 
@@ -32,3 +30,7 @@ sudo pacman -R argvus-ai
 ARGVUS AI پیکیج پیکیج انسٹال کرنے کے وقت بیرونی ایجنٹوں کو انسٹال نہیں کرتا ہے۔ Hermes، Cursor CLI اور Kimi پہلی لانچ پر انسٹال کریں؛ ان کا صارف ڈیٹا پیکیج سے باہر رہتا ہے۔ ہٹانے کی ہدایات کے لیے استعمال گائیڈ دیکھیں۔
 
 Arch Extra کا `gemini-cli` پیکیج `argvus-ai` کی انحصاری کے طور پر انسٹال ہوتا ہے؛ npm سے الگ انسٹالیشن درکار نہیں۔
+
+## پہلی بار Claude Code کا استعمال
+
+Claude Code پہلی بار منتخب کرنے پر Anthropic کے سرکاری انسٹالر (`https://claude.ai/install.sh`) سے نصب ہوتا ہے۔ یہ موجودہ صارف کے طور پر چلتا ہے اور مقامی executable کو `~/.local/bin/claude` میں رکھتا ہے؛ پیکیج کی تنصیب، اسٹیٹس کی جانچ یا سلیکٹر منسوخ کرنے سے ڈاؤن لوڈ نہیں ہوتا۔

@@ -15,11 +15,7 @@ message() {
 # Queries never install or update tools. Claude installs only after selection.
 resolve() {
   case "$1" in
-    claude)
-      mise_path=$(command -v mise) || return 1
-      version=$(cd "${HOME:?}" && "$mise_path" ls --installed --json claude 2>/dev/null | jq -er 'last(.[] | select(.installed == true)) | .version // empty') || return 1
-      executable=$(cd "${HOME:?}" && "$mise_path" which --tool "claude@$version" claude 2>/dev/null) || return 1
-      ;;
+    claude) executable=${HOME:?}/.local/bin/claude ;;
     agy)
       executable=$(command -v agy) || executable=${HOME:?}/.local/bin/agy
       ;;
@@ -64,27 +60,20 @@ menu_agents() {
   for agent in opencode codex agy qwen gemini; do
     if available "$agent"; then printf '%s\n' "$agent"; fi
   done
-  if command -v mise >/dev/null 2>&1; then printf 'claude\n'; fi
-  if command -v curl >/dev/null 2>&1 && command -v bash >/dev/null 2>&1; then printf 'hermes\ncursor\nkimi\n'; else for agent in hermes cursor kimi; do if available "$agent"; then printf '%s\n' "$agent"; fi; done; fi
-}
-run_claude() {
-  [ "$(id -u)" -ne 0 ] || { message "$(translate root_install)"; return 1; }
-  if ! executable=$(resolve claude); then
-    command -v mise >/dev/null 2>&1 || { message "$(translate mise_missing)"; return 1; }
-    result=0
-    (cd "${HOME:?}" && mise install claude) || result=$?
-    if [ "$result" -ne 0 ]; then message "$(translate install_error)"; return "$result"; fi
-    executable=$(resolve claude) || { message "$(translate install_error)"; return 1; }
+  if command -v curl >/dev/null 2>&1 && command -v bash >/dev/null 2>&1; then
+    printf '%s\n' claude hermes cursor kimi
+  else
+    for agent in claude hermes cursor kimi; do
+      if available "$agent"; then printf '%s\n' "$agent"; fi
+    done
   fi
-  PATH="${executable%/*}:$PATH"
-  export PATH
-  exec "$executable"
 }
 run_external() {
   external_agent=$1
   [ "$(id -u)" -ne 0 ] || { message "$(translate root_install)"; return 1; }
   if ! executable=$(resolve "$external_agent"); then
     case "$external_agent" in
+      claude) url=https://claude.ai/install.sh ;;
       hermes) url=https://hermes-agent.nousresearch.com/install.sh ;;
       cursor) url=https://cursor.com/install ;;
       kimi) url=https://code.kimi.com/kimi-code/install.sh ;;
@@ -97,8 +86,10 @@ run_external() {
     rm -f "$installer"
     if [ "$result" -ne 0 ]; then message "$(translate external_install_error agent="$external_agent")"; return "$result"; fi
     executable=$(resolve "$external_agent") || { message "$(translate external_install_error agent="$external_agent")"; return 1; }
-    mkdir -p "$managed_dir" || { message "$(translate managed_record_error)"; return 1; }
-    printf '%s\n' "$executable" > "$managed_dir/$external_agent" || { message "$(translate managed_record_error)"; return 1; }
+    if [ "$external_agent" != claude ]; then
+      mkdir -p "$managed_dir" || { message "$(translate managed_record_error)"; return 1; }
+      printf '%s\n' "$executable" > "$managed_dir/$external_agent" || { message "$(translate managed_record_error)"; return 1; }
+    fi
   fi
   PATH="${executable%/*}:$PATH"
   export PATH
@@ -167,7 +158,7 @@ launch() {
 }
 case "${1:-menu}" in
   run-external) [ "$#" -eq 2 ] || exit 2; case "$2" in hermes|cursor|kimi) run_external "$2" ;; *) exit 2 ;; esac ;;
-  run-claude) [ "$#" -eq 1 ] || exit 2; run_claude ;;
+  run-claude) [ "$#" -eq 1 ] || exit 2; run_external claude ;;
   status)
     [ "$#" -eq 1 ] || { [ "$#" -eq 2 ] && [ "$2" = --check ]; } || exit 2
     agents=$(menu_agents)

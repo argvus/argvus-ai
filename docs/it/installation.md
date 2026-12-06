@@ -11,7 +11,7 @@ sudo pacman -S argvus-ai
 ```
 Per una build locale non pubblicata, eseguire `make validate` e `make build` nel repository sorgente `argvus-ai`, quindi installare il risultato `.pkg.tar.zst` da `build/dist/` con `sudo pacman -U /path/to/package.pkg.tar.zst`. Pacman deve essere in grado di risolvere le sue dipendenze, incluso il pacchetto master `argvus`.
 
-Il pacchetto richiede `argvus`, `kitty`, `jq`, `mise`, `opencode` e `openai-codex`; Arch fornisce `/bin/sh` tramite `bash`. OpenCode viene eseguito come `opencode`, e il pacchetto `openai-codex` fornisce `codex`.
+Il pacchetto richiede `argvus`, `bash`, `kitty`, `jq`, `curl`, `opencode`, `openai-codex`, `qwen-code` e `gemini-cli`.
 
 ## Integrazione desktop
 
@@ -21,14 +21,14 @@ Il proiettore aggiornato `argvus-appearance` preserva il modulo della barra dell
 
 ## Claude Code al primo utilizzo
 
-Seleziona Claude Code dal selettore GTK o dal launcher delle applicazioni. Si apre il terminale ARGVUS ed esegue `mise install claude` come utente normale se non viene trovata una versione installata. Per questa prima installazione è necessario l'accesso alla rete. Il wrapper risolve l'eseguibile installato e aggiunge la sua directory al PATH del processo lanciato; non modifica i file di avvio della shell né installa come root. I lanci successivi riutilizzano l'installazione.
+Claude Code viene installato alla prima selezione tramite il programma d’installazione ufficiale di Anthropic (`https://claude.ai/install.sh`). Viene eseguito come utente corrente e installa l’eseguibile nativo in `~/.local/bin/claude`; l’installazione del pacchetto, il controllo dello stato o l’annullamento del selettore non lo scaricano.
 
 ## Rimuovi
 
 ```sh
 sudo pacman -R argvus-ai
 ```
-Il modulo Lua di proprietà del pacchetto e le voci del desktop vengono rimossi, e il modulo della barra delle applicazioni si nasconde quando il suo helper è assente. La configurazione standard di Hyprland si ricarica automaticamente per rimuovere il bind. Gli strumenti mise, le impostazioni dell'agente e le credenziali di proprietà dell'utente vengono mantenuti. Pacman non rimuove automaticamente le dipendenze dell'agente con questo comando.
+I dati, le impostazioni e le credenziali degli agenti appartenenti all’utente vengono conservati.
 
 Il pacchetto ARGVUS AI non installa agenti esterni durante l’installazione del pacchetto. Hermes, Cursor CLI e Kimi vengono installati al primo avvio; i dati utente restano fuori dal pacchetto. Consulta la guida all’uso per le istruzioni di rimozione.
 

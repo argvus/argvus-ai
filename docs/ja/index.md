@@ -6,9 +6,11 @@ description: ARGVUSデスクトップからプログラミングエージェン�
 
 **SUPER + A** を押すか、タスクバーのマイクとオーディオコントロールの隣にある **nf-md-robot** をクリックしてセレクターを開きます。アプリケーションランチャーで個別のエージェントを選択することもできます。
 
-OpenCode および Codex はパッケージ依存関係としてインストールされます。Claude Code は、ユーザーとして mise で、最初に選択したときのみインストールされます。パッケージのインストール、セレクターの開閉、状況確認では Claude はダウンロードされません。パッケージはアカウント、API キー、サブスクリプションを設定しません。選択したエージェントの認証プロンプトに従ってください。
+Claude Code は、初回選択時に Anthropic 公式インストーラー（`https://claude.ai/install.sh`）を使ってインストールされます。現在のユーザーとして実行され、ネイティブ実行ファイルを `~/.local/bin/claude` に配置します。パッケージのインストール、状態確認、セレクターのキャンセルではダウンロードされません。 このパッケージはアカウント、API キー、サブスクリプションを設定しません。選択したエージェントの認証手順に従ってください。
 
 [Installation](/docs/argvus-ai/installation/) および [使用法とトラブルシューティング](/docs/argvus-ai/usage/) を参照してください。
+
+ARGVUS Ferret が利用可能な場合、AI エージェントメニューでコーディングエージェントより先に表示されます。
 
 ## 言語
 
@@ -16,6 +18,6 @@ OpenCode および Codex はパッケージ依存関係としてインストー�
 
 ## サポートされているエージェント
 
-この統合は、パッケージに含まれる OpenCode、Codex、Qwen Code、mise 経由で利用する Claude Code、別途インストールした場合の Antigravity、および初回起動時に公式インストーラーで導入する Hermes、Cursor CLI、Kimi に対応しています。ARGVUS が管理する外部エージェントの一覧表示とアンインストール方法は、[使用ガイド](usage/) を参照してください。
+この統合は、Arch パッケージの OpenCode、Codex、Qwen Code、Gemini CLI、Anthropic 公式インストーラーによる Claude Code、別途インストールした場合の Antigravity、初回起動時に公式インストーラーを使う Hermes、Cursor CLI、Kimi、および `argvus` パッケージで有効になる ARGVUS Ferret に対応しています。 ARGVUS が管理する外部エージェントの一覧表示とアンインストール方法は、[使用ガイド](usage/) を参照してください。
 
 Gemini CLI は Arch の依存パッケージ `gemini-cli` として含まれ、`gemini` が利用可能になると選択メニューに表示されます。

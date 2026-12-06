@@ -5,7 +5,7 @@ description: Pilih agen, kontrol ikon taskbar dan diagnosa integrasi yang hilang
 
 ## Buka agen
 
-Tekan **SUPER + A**, klik robot taskbar atau pilih entri aplikasi agen. Pemilih menawarkan instalasi OpenCode/Codex yang dapat dieksekusi dan menawarkan Claude Code untuk instalasi penggunaan pertama ketika mise ada. **Esc** membatalkan tanpa meluncurkan atau mengunduh apa pun.
+Tekan **SUPER + A**, klik robot taskbar, atau pilih entri agen di peluncur aplikasi. Jika tersedia, ARGVUS Ferret tercantum sebelum agen pemrograman. Claude Code dapat dipasang saat penggunaan pertama melalui pemasang resmi Anthropic jika `curl` dan `bash` tersedia; **Esc** membatalkan pemilih tanpa menjalankan atau mengunduh apa pun. Pemilih menampilkan executable OpenCode dan Codex yang tersedia. Pemilih menampilkan executable OpenCode dan Codex yang tersedia.
 
 Terminal mewarisi direktori kerja pemanggil; peluncuran grafis biasanya dimulai dari direktori home sesi. Mulai agen dari terminal proyek ketika Anda membutuhkan direktori kerja tertentu.
 
@@ -29,7 +29,7 @@ argvus-ai launch claude
 
 Jika pintasan masih menggunakan kombinasi lama, periksa pengaturan pribadi di halaman pintasan keyboard di Control Center; default yang dikemas tidak menimpanya. Jika robot menghilang setelah menerapkan pengaturan tampilan, perbarui `argvus-appearance` dan buat ulang/terapkan pengaturan taskbar. Hindari mengedit file Taskbar/Lua yang dihasilkan secara langsung.
 
-Jika instalasi Claude gagal, periksa kesalahan terminal, akses jaringan, dan versi mise yang terpasang, lalu pilih Claude lagi. Kueri mise dijalankan dari home sehingga konfigurasi spesifik proyek tidak memilih alat yang berbeda. Pembungkus tidak memerlukan shim mise di PATH grafis. Penemuan OpenCode/Codex menggunakan PATH grafis, tanpa alias shell atau skrip startup interaktif.
+Jika pemasangan Claude gagal, periksa pesan kesalahan terminal dan koneksi jaringan, lalu pilih Claude lagi. Pemasang resmi berjalan sebagai pengguna Anda dan menempatkan `claude` di `~/.local/bin/claude`; peluncur menambahkan direktori itu ke PATH proses yang dijalankan tanpa mengubah berkas startup shell. OpenCode dan Codex ditemukan melalui PATH sesi grafis, tanpa alias shell atau skrip startup interaktif.
 
 Kembali ke [AI Agents](/docs/argvus-ai/).
 

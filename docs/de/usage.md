@@ -4,7 +4,7 @@ description: Agenten auswählen, das Taskleistensymbol steuern und fehlende Inte
 ---
 ## Einen Agenten öffnen
 
-Drücken Sie **SUPER + A**, klicken Sie auf den Roboter in der Taskleiste oder wählen Sie einen Anwendungseintrag eines Agenten aus. Der Selektor bietet ausführbare OpenCode/Codex-Installationen an und bietet Claude Code für die Erstinstallation an, wenn mise vorhanden ist. **Esc** bricht ab, ohne etwas zu starten oder herunterzuladen.
+Drücken Sie **SUPER + A**, klicken Sie auf den Taskleistenroboter oder wählen Sie einen Agenteneintrag im Anwendungsstarter. Wenn verfügbar, steht ARGVUS Ferret vor den Programmieragenten. Claude Code kann beim ersten Start über das offizielle Installationsskript von Anthropic installiert werden, sofern `curl` und `bash` verfügbar sind. **Esc** schließt die Auswahl, ohne einen Agenten zu starten oder herunterzuladen. Der Selektor zeigt verfügbare ausführbare Installationen von OpenCode und Codex an. Der Selektor zeigt verfügbare ausführbare Installationen von OpenCode und Codex an.
 
 Das Terminal übernimmt das Arbeitsverzeichnis des Aufrufers; grafische Starts beginnen normalerweise im Heimatverzeichnis der Sitzung. Starten Sie einen Agenten von einem Projektterminal aus, wenn Sie ein bestimmtes Arbeitsverzeichnis benötigen.
 
@@ -27,7 +27,7 @@ argvus-ai launch claude
 
 Wenn die Verknüpfung immer noch die alte Kombination verwendet, prüfen Sie die persönliche Überschreibung auf der Seite Tastenkombinationen im Kontrollzentrum; verpackte Standardwerte überschreiben diese nicht. Wenn der Roboter nach Anwendung der Erscheinungseinstellungen verschwindet, aktualisieren Sie `argvus-appearance` und erzeugen/übernehmen Sie die Taskleisten-Einstellungen erneut. Vermeiden Sie das direkte Bearbeiten generierter Taskbar/Lua-Dateien.
 
-Wenn die Claude-Installation fehlschlägt, überprüfen Sie Terminalfehler, Netzwerkzugang und die installierte Mise-Version, und wählen Sie dann Claude erneut aus. Mise-Abfragen werden von Home ausgeführt, sodass eine projektspezifische Konfiguration kein anderes Tool auswählt. Der Wrapper benötigt keine Mise-Shims im grafischen PATH. Die OpenCode/Codex-Erkennung verwendet den grafischen PATH, ohne Shell-Aliase oder interaktive Startskripte.
+Falls die Claude-Installation fehlschlägt, prüfen Sie die Terminalfehlermeldung und die Netzwerkverbindung und wählen Sie Claude erneut aus. Das offizielle Installationsskript läuft als Ihr Benutzer und legt `claude` unter `~/.local/bin/claude` ab. Der Starter ergänzt dieses Verzeichnis für den gestarteten Prozess im PATH, ohne Shell-Startdateien zu ändern. OpenCode und Codex werden über den PATH der grafischen Sitzung gefunden; Shell-Aliase und interaktive Startskripte werden nicht verwendet.
 
 Kehrt zu [AI Agents](/docs/argvus-ai/) zurück.
 

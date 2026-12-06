@@ -11,7 +11,7 @@ sudo pacman -S argvus-ai
 ```
 Für einen unveröffentlichten lokalen Build führen Sie `make validate` und `make build` im Quellrepository `argvus-ai` aus und installieren dann das resultierende `.pkg.tar.zst` aus `build/dist/` mit `sudo pacman -U /path/to/package.pkg.tar.zst`. Pacman muss in der Lage sein, seine Abhängigkeiten aufzulösen, einschließlich des Master-Pakets `argvus`.
 
-Das Paket erfordert `argvus`, `kitty`, `jq`, `mise`, `opencode` und `openai-codex`; Arch stellt `/bin/sh` über `bash` bereit. OpenCode läuft als `opencode`, und das Paket `openai-codex` stellt `codex` bereit.
+Das Paket benötigt `argvus`, `bash`, `kitty`, `jq`, `curl`, `opencode`, `openai-codex`, `qwen-code` und `gemini-cli`.
 
 ## Desktop-Integration
 
@@ -19,16 +19,16 @@ Verwenden Sie die aktualisierten Pakete `argvus-hyprland` und `argvus-shell`. Hy
 
 Der aktualisierte `argvus-appearance` Projektor bewahrt das Taskleistenmodul und berücksichtigt **Kontrollzentrum > Darstellung > Taskleiste > Symbole > Optionale Module > KI-Agenten**. Die Option ist standardmäßig aktiviert; klicken Sie auf **Übernehmen**, nachdem Sie sie geändert haben. Das Aktivieren installiert keine Agenten.
 
-## Claude Code bei der ersten Verwendung
+## Claude Code beim ersten Einsatz
 
-Wählen Sie Claude Code im GTK-Auswahlmenü oder Anwendungsstarter aus. Das ARGVUS-Terminal öffnet sich und führt `mise install claude` als Ihr regulärer Benutzer aus, wenn keine installierte Version gefunden wird. Für diese Erstinstallation ist Netzwerkzugang erforderlich. Der Wrapper löst die installierte ausführbare Datei auf und fügt ihr Verzeichnis zum gestarteten Prozess-PATH hinzu; er bearbeitet keine Shell-Startdateien und installiert nicht als Root. Spätere Starts verwenden die Installation erneut.
+Claude Code wird bei der ersten Auswahl über das offizielle Installationsskript von Anthropic (`https://claude.ai/install.sh`) installiert. Es läuft als aktueller Benutzer und legt die native ausführbare Datei unter `~/.local/bin/claude` ab. Bei der Paketinstallation, einer Statusprüfung oder beim Abbrechen des Auswahlmenüs wird nichts heruntergeladen.
 
 ## Entfernen
 
 ```sh
 sudo pacman -R argvus-ai
 ```
-Das paket-eigene Lua-Modul und die Desktop-Einträge werden entfernt, und das Taskleistenmodul versteckt sich, wenn sein Helfer fehlt. Die Standard-Hyprland-Konfiguration lädt automatisch neu, um die Bindung zu entfernen. Benutzer-eigene mise-Tools, Agenteneinstellungen und Anmeldedaten werden beibehalten. Pacman entfernt bei diesem Befehl nicht automatisch die Agentenabhängigkeiten.
+Benutzereigene Agentendaten, Einstellungen und Zugangsdaten bleiben erhalten.
 
 Das ARGVUS-AI-Paket installiert keine externen Agenten bei der Paketinstallation. Hermes, Cursor CLI und Kimi werden beim ersten Start installiert; Benutzerdaten bleiben außerhalb des Pakets. Anweisungen zum Entfernen stehen im Nutzungshandbuch.
 

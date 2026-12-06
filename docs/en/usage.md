@@ -5,7 +5,7 @@ description: Select agents, control the taskbar icon and diagnose missing integr
 
 ## Open an agent
 
-Press **SUPER + A**, click the taskbar robot or choose an agent's application entry. The selector offers executable OpenCode/Codex installations and offers Claude Code for first-use installation when mise exists. **Esc** cancels without launching or downloading anything.
+Press **SUPER + A**, click the taskbar robot or choose an agent’s application entry. The selector lists ARGVUS Ferret first when available, followed by coding agents. It lists executable OpenCode and Codex installations. Claude Code is offered for first-use installation through Anthropic’s official installer when `curl` and `bash` are available; **Esc** cancels without launching or downloading anything.
 
 The terminal inherits the caller's working directory; graphical launches usually start from the session's home directory. Start an agent from a project terminal when you need a particular working directory.
 
@@ -32,7 +32,7 @@ argvus-ai uninstall
 
 If the shortcut still uses the old combination, inspect its personal override in Control Center's keyboard shortcuts page; packaged defaults do not overwrite it. If the robot disappears after applying appearance settings, update `argvus-appearance` and regenerate/apply the taskbar settings. Avoid editing generated Taskbar/Lua files directly.
 
-If Claude installation fails, check terminal errors, network access and the installed mise version, then select Claude again. mise queries run from home so a project-specific configuration does not select a different tool. The wrapper does not require mise shims in the graphical PATH. OpenCode/Codex discovery uses the graphical PATH, without shell aliases or interactive startup scripts.
+If Claude installation fails, check the terminal error and network access, then select Claude again. The official installer runs as your user and places `claude` at `~/.local/bin/claude`; the launcher adds that directory to the launched process PATH without editing shell startup files. OpenCode and Codex are discovered through the graphical session PATH, without shell aliases or interactive startup scripts.
 
 Return to [AI Agents](/docs/argvus-ai/).
 

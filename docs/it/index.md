@@ -6,9 +6,11 @@ description: Apri gli agenti di programmazione dal desktop ARGVUS.
 
 Apri il selettore con **SUPER + A** o clicca su **nf-md-robot** nella barra delle applicazioni, accanto al microfono e ai controlli audio. Puoi anche selezionare un agente individuale nel launcher delle applicazioni.
 
-OpenCode e Codex sono installati come dipendenze del pacchetto. Claude Code viene installato con mise, come tuo utente, solo quando lo selezioni per la prima volta. Installando il pacchetto, aprendo/annullando il selettore o controllando lo stato non viene mai scaricato Claude. Il pacchetto non configura account, chiavi API o abbonamenti; segui le istruzioni di autenticazione dell'agente selezionato.
+Claude Code viene installato alla prima selezione tramite il programma d’installazione ufficiale di Anthropic (`https://claude.ai/install.sh`). Viene eseguito come utente corrente e installa l’eseguibile nativo in `~/.local/bin/claude`; l’installazione del pacchetto, il controllo dello stato o l’annullamento del selettore non lo scaricano. Il pacchetto non configura account, chiavi API o abbonamenti; segui le richieste di autenticazione dell’agente scelto.
 
 Leggi [Installation](/docs/argvus-ai/installation/) e [Usage and troubleshooting](/docs/argvus-ai/usage/).
+
+Quando disponibile, ARGVUS Ferret appare per primo nel menu degli agenti IA, prima degli agenti di programmazione.
 
 ## Lingue
 
@@ -16,6 +18,6 @@ The `ai` catalogo è fornito in tutti i 18 ARGVUS lingue di interfaccia e utiliz
 
 ## Agenti supportati
 
-L’integrazione supporta OpenCode, Codex e Qwen Code inclusi nel pacchetto, Claude Code tramite mise, Antigravity se installato separatamente e Hermes, Cursor CLI e Kimi, installati al primo avvio tramite i rispettivi installer ufficiali. Consulta la [guida all’uso](usage/) per sapere come elencare e disinstallare gli agenti esterni gestiti da ARGVUS.
+L’integrazione supporta OpenCode, Codex, Qwen Code e Gemini CLI dai pacchetti Arch; Claude Code tramite il programma d’installazione ufficiale di Anthropic; Antigravity se installato separatamente; Hermes, Cursor CLI e Kimi tramite i rispettivi programmi ufficiali al primo avvio; e ARGVUS Ferret quando abilitato dal pacchetto `argvus`. Consulta la [guida all’uso](usage/) per sapere come elencare e disinstallare gli agenti esterni gestiti da ARGVUS.
 
 Gemini CLI è incluso come dipendenza Arch `gemini-cli` e appare nel selettore quando `gemini` è disponibile.
