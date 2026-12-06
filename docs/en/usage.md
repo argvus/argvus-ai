@@ -9,6 +9,8 @@ Press **SUPER + A**, click the taskbar robot or choose an agent’s application 
 
 The terminal inherits the caller's working directory; graphical launches usually start from the session's home directory. Start an agent from a project terminal when you need a particular working directory.
 
+Selecting Ferret in the GTK selector opens it in the same centered floating Kitty frame as the other agents (1399 × 920). The nine agent desktop entries use the same brand icons shown in the selector.
+
 ## Taskbar visibility
 
 Open **Control Center > Appearance > Taskbar > Icons > Optional modules**, toggle **AI Agents**, then **Apply**. The robot belongs to `group/right-2`; if its drawer is collapsed, expand the utilities group. The preference is `/taskbar/icons/ai_agents_enabled`, defaults to true, and survives regeneration. It controls only the icon: shortcuts and desktop entries remain available. Runtime availability can still hide an enabled icon.

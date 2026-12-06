@@ -135,24 +135,18 @@ uninstall_agent() {
   rm -f "$record"
 }
 launch() {
-  if [ "$1" = ferret ]; then exec argvus ferret; fi
-  if [ "$1" = mind ]; then exec argvus mind; fi
-  if [ "$1" = prompt ]; then exec argvus prompt; fi
-  case "$1" in opencode|codex|claude|agy|qwen|gemini|hermes|cursor|kimi) agent=$1 ;; *) message "$(translate invalid)"; return 2 ;; esac
-  if [ "$agent" = claude ] || [ "$agent" = hermes ] || [ "$agent" = cursor ] || [ "$agent" = kimi ]; then
-    self=$(command -v "$0")
-    run_action=run-external
-    [ "$agent" != claude ] || run_action=run-claude
-    if [ "$agent" = claude ]; then set -- "$self" "$run_action"; else set -- "$self" "$run_action" "$agent"; fi
-    if argvus tui-terminal --class argvus-ai --term kitty --profile ai-agents --title "ARGVUS AI Agent" -- argvus tui-terminal --frame "AI Agent" "$(translate footer.close)" "$@"; then return 0; fi
-    message "$(translate terminal_error)"
-    return 1
-  fi
-  if ! executable=$(resolve "$agent"); then
-    message "$(translate unavailable agent="$agent")"
-    return 1
-  fi
-  if argvus tui-terminal --class argvus-ai --term kitty --profile ai-agents --title "ARGVUS AI Agent" -- argvus tui-terminal --frame "AI Agent" "$(translate footer.close)" "$executable"; then return 0; fi
+  agent=$1
+  case "$agent" in
+    ferret|mind|prompt) set -- argvus "$agent" ;;
+    claude) set -- "$(command -v "$0")" run-claude ;;
+    hermes|cursor|kimi) set -- "$(command -v "$0")" run-external "$agent" ;;
+    opencode|codex|agy|qwen|gemini)
+      executable=$(resolve "$agent") || { message "$(translate unavailable agent="$agent")"; return 1; }
+      set -- "$executable"
+      ;;
+    *) message "$(translate invalid)"; return 2 ;;
+  esac
+  if argvus tui-terminal --class argvus-ai --term kitty --profile ai-agents --title "ARGVUS AI Agents" -- argvus tui-terminal --frame "AI Agents" "$(translate footer.close)" "$@"; then return 0; fi
   message "$(translate terminal_error)"
   return 1
 }

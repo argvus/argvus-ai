@@ -12,7 +12,7 @@ Documentation: [English](docs/en/index.md) · [Português brasileiro](docs/pt-br
 
 Agents run in a centered floating Kitty window titled `ARGVUS AI Agent`, with an ARGVUS frame and a localized **Ctrl + E** close hint. Closing the frame terminates its child agent.
 
-The GTK selector shows agents in a grid. Use the arrow keys to move, `/` to search by localized name, description or keyword, `Enter` to launch and `Esc` to close.
+The GTK selector shows agents in a grid. Use the arrow keys to move, `/` to search by localized name, description or keyword, `Enter` to launch and `Esc` to close. The nine agent desktop entries use the same brand icons shown in the GTK selector.
 
 Open the themed terminal selector with `argvus ai-agents --tui`. Use `argvus-ai uninstall --tui` to choose a managed agent and confirm its removal.
 
@@ -26,4 +26,4 @@ Gemini CLI is included through Arch's `gemini-cli` package dependency. Use `argv
 
 ## ARGVUS Ferret
 
-This package makes [ARGVUS Ferret](docs/en/prompt.md) available in the AI menu and launcher. The application and inference infrastructure are supplied by `argvus`. Use `argvus-ai launch ferret` or `argvus ferret`. Removing this package preserves user history, configurations and models.
+This package makes [ARGVUS Ferret](docs/en/prompt.md) available in the AI menu and launcher. The application and inference infrastructure are supplied by `argvus`. Use `argvus-ai launch ferret` or `argvus ferret`. Removing this package preserves user history, configurations and models. When selected from the GTK selector, Ferret opens in the same centered 1399 × 920 Kitty frame as the other agents.

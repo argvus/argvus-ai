@@ -2,6 +2,6 @@
 Type=Application
 Name=ARGVUS Ferret
 Exec=argvus ferret
-Icon=utilities-terminal
+Icon=argvus-ai-ferret
 Terminal=false
 Categories=Utility;

@@ -75,6 +75,19 @@ class Integration(unittest.TestCase):
             self.assertIn("Terminal=false\n", entry)
             self.assertIn("TryExec=argvus-ai\n", entry)
 
+    def test_desktop_icons_match_selector_assets(self):
+        share = PAYLOAD / "usr/share"
+        catalog = (ROOT / "de/argvus/crates/argvus-ai-agents/src/main.rs").read_text()
+        assets = dict(re.findall(r'\("([^"]+)", "[^"]+", "([^"]+)"\)', catalog))
+        for entry in (share / "applications").glob("*.desktop"):
+            fields = dict(line.split("=", 1) for line in entry.read_text().splitlines() if "=" in line)
+            asset = assets[fields["Exec"].split()[-1]]
+            icons = list(share.rglob(fields["Icon"] + Path(asset).suffix))
+            self.assertEqual(len(icons), 1, entry)
+            target = (icons[0].parent / icons[0].readlink()).resolve()
+            self.assertEqual(target, share / "argvus/ai-agents" / asset)
+            self.assertTrue((ROOT / "de/argvus/packaging/archlinux/src" / target.relative_to(PAYLOAD)).is_file())
+
     def test_no_package_install_hook(self):
         self.assertFalse((PAYLOAD / "usr/lib/systemd").exists())
         self.assertFalse((PAYLOAD / "usr/bin/claude").exists())

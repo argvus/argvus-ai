@@ -8,6 +8,8 @@ Pulsa **SUPER + A**, haz clic en el robot de la barra de tareas o elige la entra
 
 El terminal hereda el directorio de trabajo del llamador; los lanzamientos gráficos usualmente comienzan desde el directorio de inicio de la sesión. Inicia un agente desde un terminal de proyecto cuando necesites un directorio de trabajo en particular.
 
+Al seleccionar Ferret en el selector GTK, se abre en el mismo marco flotante y centrado de Kitty que los demás agentes (1399 × 920). Las nueve entradas de escritorio de agentes usan los mismos iconos de marca que aparecen en el selector.
+
 ## Visibilidad de la barra de tareas
 
 Abre **Centro de Control > Apariencia > Barra de tareas > Iconos > Módulos opcionales**, activa **Agentes de IA**, luego **Aplicar**. El robot pertenece a `group/right-2`; si su cajón está colapsado, expande el grupo de utilidades. La preferencia es `/taskbar/icons/ai_agents_enabled`, por defecto es verdadera y sobrevive a la regeneración. Controla solo el icono: los accesos directos y entradas de escritorio siguen estando disponibles. La disponibilidad en tiempo de ejecución aún puede ocultar un icono activado.

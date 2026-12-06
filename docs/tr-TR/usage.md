@@ -7,6 +7,8 @@ description: Aracıları seçin, görev çubuğu simgesini kontrol edin ve eksik
 
 **SUPER + A** tuşlarına basın, görev çubuğundaki robota tıklayın veya uygulama başlatıcısından bir ajan seçin. ARGVUS Ferret kullanılabiliyorsa kodlama ajanlarından önce listelenir. `curl` ve `bash` mevcutsa Claude Code ilk kullanımda Anthropic’in resmî yükleyicisiyle kurulabilir; **Esc** hiçbir şeyi başlatmadan veya indirmeden seçiciyi kapatır. Seçici, kullanılabilir OpenCode ve Codex çalıştırılabilir kurulumlarını gösterir. Seçici, kullanılabilir OpenCode ve Codex çalıştırılabilir kurulumlarını gösterir.
 
+GTK seçicisinde Ferret seçildiğinde diğer ajanlarla aynı ortalanmış, yüzen Kitty çerçevesinde (1399 × 920) açılır. Dokuz ajan masaüstü girdisi, seçicide gösterilen aynı marka simgelerini kullanır.
+
 ## Görev çubuğu görünürlüğüAçın **Kontrol Merkezi > Görünüm > Görev Çubuğu > Simgeler > İsteğe bağlı modüller**, **Yapay Zeka Ajanları**nı açıp kapatın, ardından **Uygula**'ya tıklayın. Robot `group/right-2`'ya aittir; çekmecesi kapalıysa, yardımcı araçlar grubunu genişletin. Tercih `/taskbar/icons/ai_agents_enabled`'dir, varsayılan olarak true’dur ve yeniden oluşturmayı da korur. Yalnızca simgeyi kontrol eder: kısayollar ve masaüstü girdileri kullanılabilir durumda kalır. Çalışma zamanı kullanılabilirliği, etkinleştirilmiş bir simgeyi yine de gizleyebilir.
 
 ## Tanısal komutlar

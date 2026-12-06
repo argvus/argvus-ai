@@ -8,6 +8,8 @@ Premi **SUPER + A**, fai clic sul robot della taskbar oppure scegli la voce di u
 
 Il terminale eredita la directory di lavoro del chiamante; gli avvii grafici solitamente partono dalla directory home della sessione. Avvia un agente da un terminale di progetto quando hai bisogno di una directory di lavoro particolare.
 
+Quando Ferret viene selezionato nel selettore GTK, si apre nello stesso frame Kitty flottante e centrato degli altri agenti (1399 × 920). Le nove voci desktop degli agenti usano le stesse icone del marchio mostrate nel selettore.
+
 ## Visibilità nella barra delle applicazioni
 
 Apri **Centro di Controllo > Aspetto > Barra delle applicazioni > Icone > Moduli opzionali**, attiva **Agenti AI**, quindi **Applica**. Il robot appartiene a `group/right-2`; se il suo cassetto è chiuso, espandi il gruppo di utilità. La preferenza è `/taskbar/icons/ai_agents_enabled`, impostata di default su vero, e sopravvive alla rigenerazione. Controlla solo l'icona: scorciatoie e voci del desktop rimangono disponibili. La disponibilità in tempo reale può comunque nascondere un'icona abilitata.

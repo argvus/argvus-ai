@@ -35,8 +35,9 @@ class Launcher(unittest.TestCase):
     def test_local_chat_prefers_current_command(self):
         self.env.update(FERRET_UNSUPPORTED="0", MIND_UNSUPPORTED="0")
         self.assertEqual(self.run_helper("list", "--all").stdout.splitlines(), ["ferret"])
-        self.assertEqual(self.run_helper("launch", "ferret").returncode, 0)
-        self.assertEqual((self.root / "log").read_text().splitlines(), ["ferret"])
+        for agent in ("ferret", "mind", "prompt"):
+            self.assertEqual(self.run_helper("launch", agent).returncode, 0)
+            self.assertEqual((self.root / "log").read_text().splitlines(), ["tui-terminal", "--class", "argvus-ai", "--term", "kitty", "--profile", "ai-agents", "--title", "ARGVUS AI Agents", "--", "argvus", "tui-terminal", "--frame", "AI Agents", "footer.close"] + ["argvus", agent])
         self.env["FERRET_UNSUPPORTED"] = "1"
         self.assertEqual(self.run_helper("list", "--all").stdout.splitlines(), ["mind"])
 
@@ -55,7 +56,7 @@ class Launcher(unittest.TestCase):
         for command in ("opencode", "codex", "claude", "agy", "qwen", "gemini"):
             self.stub(command)
             self.assertEqual(self.run_helper("launch", command).returncode, 0)
-            expected = ["tui-terminal", "--class", "argvus-ai", "--term", "kitty", "--profile", "ai-agents", "--title", "ARGVUS AI Agent", "--", "argvus", "tui-terminal", "--frame", "AI Agent", "footer.close"] + ([str(HELPER), "run-claude"] if command == "claude" else [str(self.root / command)])
+            expected = ["tui-terminal", "--class", "argvus-ai", "--term", "kitty", "--profile", "ai-agents", "--title", "ARGVUS AI Agents", "--", "argvus", "tui-terminal", "--frame", "AI Agents", "footer.close"] + ([str(HELPER), "run-claude"] if command == "claude" else [str(self.root / command)])
             self.assertEqual((self.root / "log").read_text().splitlines(), expected)
 
     def test_agy_default_install_and_unavailable(self):
@@ -150,7 +151,7 @@ class Launcher(unittest.TestCase):
 
     def test_prompt_launch_and_listing(self):
         self.assertEqual(self.run_helper("launch", "prompt").returncode, 0)
-        self.assertEqual((self.root / "log").read_text().splitlines(), ["prompt"])
+        self.assertEqual((self.root / "log").read_text().splitlines()[-2:], ["argvus", "prompt"])
         self.assertNotIn("prompt", self.run_helper("list").stdout.splitlines())
         self.assertIn("prompt", self.run_helper("list", "--all").stdout.splitlines())
 

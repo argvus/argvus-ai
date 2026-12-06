@@ -9,6 +9,8 @@ Tekan **SUPER + A**, klik robot taskbar, atau pilih entri agen di peluncur aplik
 
 Terminal mewarisi direktori kerja pemanggil; peluncuran grafis biasanya dimulai dari direktori home sesi. Mulai agen dari terminal proyek ketika Anda membutuhkan direktori kerja tertentu.
 
+Saat Ferret dipilih di pemilih GTK, aplikasi terbuka di bingkai Kitty mengambang yang sama dan berada di tengah seperti agen lainnya (1399 × 920). Sembilan entri desktop agen memakai ikon merek yang sama dengan yang ditampilkan di pemilih.
+
 ## Visibilitas taskbar
 
 Buka **Control Center > Appearance > Taskbar > Icons > Optional modules**, aktifkan **AI Agents**, lalu klik **Apply**. Robot tersebut milik `group/right-2`; jika lacinya tersembunyi, perluas grup utilitas. Preferensi adalah `/taskbar/icons/ai_agents_enabled`, default true, dan bertahan saat regenerasi. Ini hanya mengontrol ikon: pintasan dan entri desktop tetap tersedia. Ketersediaan saat runtime masih bisa menyembunyikan ikon yang diaktifkan.

@@ -9,6 +9,8 @@ Pressione **SUPER + A**, clique no robô da taskbar ou escolha um agente no lan�
 
 O terminal herda o diretório de trabalho de quem o chamou; aberturas gráficas normalmente começam no diretório pessoal da sessão. Inicie o agente pelo terminal de um projeto quando precisar de um diretório específico.
 
+Ao selecionar o Ferret no seletor GTK, ele abre no mesmo frame Kitty flutuante e centralizado dos demais agentes (1399 × 920). As nove entradas de aplicativos dos agentes usam os mesmos ícones de marca exibidos no seletor.
+
 ## Visibilidade na taskbar
 
 Abra **Control Center > Appearance > Taskbar > Icons > Optional modules**, altere **Agentes de IA** e clique em **Aplicar**. O robô pertence a `group/right-2`; se a gaveta estiver recolhida, expanda o grupo de utilitários. A preferência é `/taskbar/icons/ai_agents_enabled`, vem habilitada e sobrevive à regeneração. Controla somente o ícone: atalhos e entradas de aplicativos continuam disponíveis. A disponibilidade em runtime ainda pode ocultar um ícone habilitado.

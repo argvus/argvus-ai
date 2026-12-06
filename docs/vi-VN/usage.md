@@ -9,6 +9,8 @@ Nhấn **SUPER + A**, nhấp vào biểu tượng robot trên thanh tác vụ ho
 
 Thiết bị đầu cuối kế thừa thư mục làm việc của người gọi; khởi chạy đồ họa thường bắt đầu từ thư mục chính của phiên. Bắt đầu một tác nhân từ thiết bị đầu cuối của dự án khi bạn cần một thư mục làm việc cụ thể.
 
+Khi chọn Ferret trong bộ chọn GTK, ứng dụng mở trong cùng khung Kitty nổi được căn giữa như các tác nhân khác (1399 × 920). Chín mục desktop của tác nhân sử dụng cùng biểu tượng thương hiệu như trong bộ chọn.
+
 ## Khả năng hiển thị của thanh tác vụMở **Trung tâm điều khiển > Giao diện > Thanh tác vụ > Biểu tượng > Mô-đun tùy chọn**, bật **Tác nhân AI**, sau đó **Áp dụng**. Robot thuộc về `group/right-2`; nếu ngăn của nó bị thu gọn, hãy mở rộng nhóm tiện ích. Tùy chọn là `/taskbar/icons/ai_agents_enabled`, mặc định là true, và vẫn giữ sau khi tái tạo. Nó chỉ kiểm soát biểu tượng: các lối tắt và mục trên màn hình vẫn khả dụng. Khả năng sẵn sàng khi chạy vẫn có thể ẩn một biểu tượng đã bật.
 
 ## Các lệnh chẩn đoán

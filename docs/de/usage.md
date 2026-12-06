@@ -8,6 +8,8 @@ Drücken Sie **SUPER + A**, klicken Sie auf den Taskleistenroboter oder wählen 
 
 Das Terminal übernimmt das Arbeitsverzeichnis des Aufrufers; grafische Starts beginnen normalerweise im Heimatverzeichnis der Sitzung. Starten Sie einen Agenten von einem Projektterminal aus, wenn Sie ein bestimmtes Arbeitsverzeichnis benötigen.
 
+Wird Ferret im GTK-Selektor ausgewählt, öffnet es sich wie die anderen Agenten im selben zentrierten, schwebenden Kitty-Fenster (1399 × 920). Die neun Agenten-Desktop-Einträge verwenden dieselben Markensymbole wie der Selektor.
+
 ## Sichtbarkeit in der Taskleiste
 
 Öffnen Sie **Systemsteuerung > Darstellung > Taskleiste > Symbole > Optionale Module**, aktivieren Sie **KI-Agenten** und klicken Sie dann auf **Übernehmen**. Der Roboter gehört zu `group/right-2`; wenn seine Schublade eingeklappt ist, erweitern Sie die Dienstprogramme-Gruppe. Die Einstellung ist `/taskbar/icons/ai_agents_enabled`, standardmäßig auf true gesetzt, und überlebt eine Regeneration. Sie steuert nur das Symbol: Verknüpfungen und Desktop-Einträge bleiben verfügbar. Die Laufzeitverfügbarkeit kann ein aktiviertes Symbol trotzdem ausblenden.
