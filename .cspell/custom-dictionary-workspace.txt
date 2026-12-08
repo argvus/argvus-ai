@@ -39,3 +39,11 @@ srcdir
 streetsidesoftware
 updpkgsums
 zst
+archlinux
+stylua
+NOPASSWD
+pkgbuilds
+srcinfo
+mapfile
+orbitbits
+ORBITBITS
