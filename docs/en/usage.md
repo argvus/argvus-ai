@@ -66,3 +66,5 @@ Click Clipboard or AI Agents in the taskbar to open its panel. Click the same ic
 argvus ai-agents --tui
 argvus-ai uninstall --tui
 ```
+
+The terminal selector shows a search field, the list of agents with a counter, and a Details panel with the description of the selected agent and a **Run** button. The arrow keys move the selection, typed text filters the list, and `Enter` runs the selected agent. Pasted text goes into the search. With the mouse, click an agent to select it, click **Run** to start it, and scroll the wheel over the list. In `argvus-ai uninstall --tui`, `Enter` asks for confirmation and `Esc` cancels it.

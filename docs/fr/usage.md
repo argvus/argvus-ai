@@ -53,3 +53,5 @@ Cliquez sur l’icône du presse-papiers ou des agents IA pour ouvrir son pannea
 argvus ai-agents --tui
 argvus-ai uninstall --tui
 ```
+
+Le sélecteur du terminal affiche un champ de recherche, la liste des agents avec un compteur, et le panneau Détails avec la description de l'agent sélectionné et le bouton **Courir**. Les flèches déplacent la sélection, le texte saisi filtre la liste et `Enter` lance l'agent sélectionné. Le texte collé va dans la recherche. À la souris, cliquez sur un agent pour le sélectionner, sur **Courir** pour le lancer, et utilisez la molette sur la liste pour défiler. Dans `argvus-ai uninstall --tui`, `Enter` demande une confirmation et `Esc` l'annule.

@@ -55,3 +55,5 @@ Clique no ícone da Área de Transferência ou dos Agentes de IA para abrir o pa
 argvus ai-agents --tui
 argvus-ai uninstall --tui
 ```
+
+O seletor do terminal mostra um campo de pesquisa, a lista de agentes com um contador e o painel Detalhes, com a descrição do agente selecionado e o botão **Executar**. As setas movem a seleção, o texto escrito filtra a lista e `Enter` executa o agente selecionado. O texto colado vai para a pesquisa. Com o rato, clique num agente para o selecionar, em **Executar** para o iniciar e use a roda sobre a lista para percorrer. Em `argvus-ai uninstall --tui`, `Enter` pede confirmação e `Esc` cancela.

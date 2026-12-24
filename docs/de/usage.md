@@ -53,3 +53,5 @@ Ein Klick auf das Symbol der Zwischenablage oder der KI-Agenten öffnet das jewe
 argvus ai-agents --tui
 argvus-ai uninstall --tui
 ```
+
+Der Terminal-Auswahldialog zeigt ein Suchfeld, die Liste der Agenten mit einer Anzahl sowie das Detailfenster mit der Beschreibung des ausgewählten Agenten und der Schaltfläche **Laufen**. Mit den Pfeiltasten wird die Auswahl bewegt, Eingaben filtern die Liste, und `Enter` startet den ausgewählten Agenten. Eingefügter Text landet im Suchfeld. Mit der Maus wählt ein Klick auf einen Agenten ihn aus, ein Klick auf **Laufen** startet ihn, und das Mausrad scrollt die Liste. Bei `argvus-ai uninstall --tui` fragt `Enter` nach einer Bestätigung und `Esc` bricht sie ab.

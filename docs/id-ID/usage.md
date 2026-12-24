@@ -53,3 +53,5 @@ Klik ikon papan klip atau agen AI di bilah tugas untuk membuka panel. Klik ikon 
 argvus ai-agents --tui
 argvus-ai uninstall --tui
 ```
+
+Pemilih terminal menampilkan kolom pencarian, daftar agen dengan penghitung, dan panel Rincian berisi deskripsi agen yang dipilih serta tombol **Lari**. Tombol panah memindahkan pilihan, teks yang diketik menyaring daftar, dan `Enter` menjalankan agen yang dipilih. Teks yang ditempel masuk ke kolom pencarian. Dengan mouse, klik agen untuk memilihnya, klik **Lari** untuk menjalankannya, dan gulir roda mouse di atas daftar. Pada `argvus-ai uninstall --tui`, `Enter` meminta konfirmasi dan `Esc` membatalkannya.

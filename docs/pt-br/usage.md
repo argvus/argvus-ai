@@ -66,3 +66,5 @@ Clique no ícone do Clipboard ou de AI Agents na barra para abrir o painel. Cliq
 argvus ai-agents --tui
 argvus-ai uninstall --tui
 ```
+
+O seletor do terminal mostra um campo de busca, a lista de agentes com um contador e o painel Detalhes, com a descrição do agente selecionado e o botão **Executar**. As setas movem a seleção, o texto digitado filtra a lista e `Enter` executa o agente selecionado. Texto colado vai para a busca. Com o mouse, clique em um agente para selecioná-lo, clique em **Executar** para iniciá-lo e use a roda sobre a lista para rolar. Em `argvus-ai uninstall --tui`, `Enter` pede confirmação e `Esc` a cancela.

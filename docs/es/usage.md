@@ -53,3 +53,5 @@ Haz clic en el icono del portapapeles o de agentes de IA para abrir su panel. Vu
 argvus ai-agents --tui
 argvus-ai uninstall --tui
 ```
+
+El selector de terminal muestra un campo de búsqueda, la lista de agentes con un contador y el panel Detalles con la descripción del agente seleccionado y el botón **Correr**. Las flechas mueven la selección, el texto escrito filtra la lista y `Enter` inicia el agente seleccionado. El texto pegado va a la búsqueda. Con el ratón, haga clic en un agente para seleccionarlo, en **Correr** para iniciarlo, y use la rueda sobre la lista para desplazarse. En `argvus-ai uninstall --tui`, `Enter` pide confirmación y `Esc` la cancela.

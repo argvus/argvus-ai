@@ -53,3 +53,5 @@ Fai clic sull’icona degli appunti o degli agenti IA per aprire il pannello. Fa
 argvus ai-agents --tui
 argvus-ai uninstall --tui
 ```
+
+Il selettore nel terminale mostra un campo di ricerca, l'elenco degli agenti con un contatore e il pannello Dettagli con la descrizione dell'agente selezionato e il pulsante **Correre**. Le frecce spostano la selezione, il testo digitato filtra l'elenco e `Enter` avvia l'agente selezionato. Il testo incollato va nella ricerca. Con il mouse, fai clic su un agente per selezionarlo, su **Correre** per avviarlo, e usa la rotella sull'elenco per scorrere. In `argvus-ai uninstall --tui`, `Enter` chiede conferma e `Esc` la annulla.

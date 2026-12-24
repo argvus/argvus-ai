@@ -51,3 +51,5 @@ Nhấp biểu tượng bộ nhớ tạm hoặc tác nhân AI trên thanh tác v�
 argvus ai-agents --tui
 argvus-ai uninstall --tui
 ```
+
+Bộ chọn trong terminal hiển thị ô tìm kiếm, danh sách tác nhân kèm bộ đếm, và bảng Chi tiết gồm mô tả tác nhân đang chọn cùng nút **Chạy**. Phím mũi tên di chuyển lựa chọn, văn bản gõ vào sẽ lọc danh sách, và `Enter` chạy tác nhân đang chọn. Văn bản dán vào sẽ đi vào ô tìm kiếm. Với chuột, nhấp vào tác nhân để chọn, nhấp **Chạy** để khởi động, và lăn bánh xe trên danh sách để cuộn. Trong `argvus-ai uninstall --tui`, `Enter` yêu cầu xác nhận và `Esc` hủy xác nhận.

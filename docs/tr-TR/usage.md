@@ -49,3 +49,5 @@ Paneli açmak için görev çubuğundaki pano veya yapay zekâ ajanları simgesi
 argvus ai-agents --tui
 argvus-ai uninstall --tui
 ```
+
+Terminal seçici bir arama alanı, sayaçlı ajan listesi ve seçili ajanın açıklamasını ile **Run** düğmesini gösteren Ayrıntılar paneli gösterir. Ok tuşları seçimi taşır, yazılan metin listeyi süzer ve `Enter` seçili ajanı başlatır. Yapıştırılan metin aramaya gider. Fareyle bir ajana tıklayarak seçin, **Run** düğmesine tıklayarak başlatın ve liste üzerinde tekerleği kullanarak kaydırın. `argvus-ai uninstall --tui` içinde `Enter` onay ister, `Esc` ise onayı iptal eder.
