@@ -21,6 +21,8 @@
   "selector.no_matches": "कोई एजेंट नहीं मिला",
   "selector.keys": "↑ ↓ ← → नेविगेट करें   / खोजें   Enter खोलें   Esc बंद करें",
   "selector.count": "परिणाम: {count}",
+  "selector.agents.one": "{count} एजेंट",
+  "selector.agents.other": "{count} एजेंट",
   "selector.description.opencode": "मुक्त स्रोत कोडिंग एजेंट",
   "selector.keywords.opencode": "anomalyco opencode cli मुक्त सॉफ़्टवेयर",
   "selector.description.codex": "Codex से कोडिंग और स्वचालन",

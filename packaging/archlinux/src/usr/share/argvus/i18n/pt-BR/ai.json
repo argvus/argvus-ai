@@ -21,6 +21,8 @@
   "selector.no_matches": "Nenhum agente encontrado",
   "selector.keys": "↑ ↓ ← → Navegar   / Buscar   Enter Abrir   Esc Fechar",
   "selector.count": "Resultados: {count}",
+  "selector.agents.one": "{count} agente",
+  "selector.agents.other": "{count} agentes",
   "selector.description.opencode": "Agente de programação de código aberto",
   "selector.keywords.opencode": "anomalyco opencode cli software livre",
   "selector.description.codex": "Programe e automatize com Codex",

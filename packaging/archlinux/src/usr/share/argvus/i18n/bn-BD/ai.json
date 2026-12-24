@@ -21,6 +21,8 @@
   "selector.no_matches": "মিল আছে এমন এজেন্ট নেই",
   "selector.keys": "↑ ↓ ← → চলাচল   / খুঁজুন   Enter চালু করুন   Esc বন্ধ করুন",
   "selector.count": "ফলাফল: {count}",
+  "selector.agents.one": "{count}টি এজেন্ট",
+  "selector.agents.other": "{count}টি এজেন্ট",
   "selector.description.opencode": "ওপেন সোর্স কোডিং এজেন্ট",
   "selector.keywords.opencode": "anomalyco opencode cli মুক্ত সফটওয়্যার",
   "selector.description.codex": "Codex দিয়ে কোডিং ও স্বয়ংক্রিয়করণ",

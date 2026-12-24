@@ -21,6 +21,8 @@
   "selector.no_matches": "Không tìm thấy tác nhân",
   "selector.keys": "↑ ↓ ← → Di chuyển   / Tìm kiếm   Enter Mở   Esc Đóng",
   "selector.count": "Kết quả: {count}",
+  "selector.agents.one": "{count} tác nhân",
+  "selector.agents.other": "{count} tác nhân",
   "selector.description.opencode": "Tác nhân lập trình mã nguồn mở",
   "selector.keywords.opencode": "anomalyco opencode cli phần mềm tự do",
   "selector.description.codex": "Lập trình và tự động hóa với Codex",

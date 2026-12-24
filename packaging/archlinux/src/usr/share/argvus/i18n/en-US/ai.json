@@ -21,6 +21,8 @@
   "selector.no_matches": "No agents match your search",
   "selector.keys": "↑ ↓ ← → Navigate   / Search   Enter Launch   Esc Close",
   "selector.count": "Results: {count}",
+  "selector.agents.one": "{count} agent",
+  "selector.agents.other": "{count} agents",
   "selector.description.opencode": "Open-source coding agent",
   "selector.keywords.opencode": "anomalyco opencode cli oss",
   "selector.description.codex": "Code and automate with Codex",

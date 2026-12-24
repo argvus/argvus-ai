@@ -21,6 +21,8 @@
   "selector.no_matches": "لا يوجد وكلاء مطابقون",
   "selector.keys": "↑ ↓ ← → تنقّل   / ابحث   Enter شغّل   Esc أغلق",
   "selector.count": "النتائج: {count}",
+  "selector.agents.one": "الوكلاء: {count}",
+  "selector.agents.other": "الوكلاء: {count}",
   "selector.description.opencode": "وكيل برمجة مفتوح المصدر",
   "selector.keywords.opencode": "anomalyco opencode cli برمجيات حرة",
   "selector.description.codex": "برمجة وأتمتة باستخدام Codex",

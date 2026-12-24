@@ -21,6 +21,8 @@
   "selector.no_matches": "Tidak ada agen yang cocok",
   "selector.keys": "↑ ↓ ← → Navigasi   / Cari   Enter Jalankan   Esc Tutup",
   "selector.count": "Hasil: {count}",
+  "selector.agents.one": "{count} agen",
+  "selector.agents.other": "{count} agen",
   "selector.description.opencode": "Agen pemrograman sumber terbuka",
   "selector.keywords.opencode": "anomalyco opencode cli perangkat lunak bebas",
   "selector.description.codex": "Tulis kode dan otomatisasikan dengan Codex",

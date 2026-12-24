@@ -21,6 +21,8 @@
   "selector.no_matches": "Keine passenden Agenten",
   "selector.keys": "↑ ↓ ← → Navigieren   / Suchen   Enter Starten   Esc Schließen",
   "selector.count": "Ergebnisse: {count}",
+  "selector.agents.one": "{count} Agent",
+  "selector.agents.other": "{count} Agenten",
   "selector.description.opencode": "Quelloffener Programmieragent",
   "selector.keywords.opencode": "anomalyco opencode cli freie Software",
   "selector.description.codex": "Mit Codex programmieren und automatisieren",

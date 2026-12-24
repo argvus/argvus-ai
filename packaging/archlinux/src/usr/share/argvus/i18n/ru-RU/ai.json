@@ -21,6 +21,8 @@
   "selector.no_matches": "Агенты не найдены",
   "selector.keys": "↑ ↓ ← → Навигация   / Поиск   Enter Запуск   Esc Закрыть",
   "selector.count": "Результаты: {count}",
+  "selector.agents.one": "Агенты: {count}",
+  "selector.agents.other": "Агенты: {count}",
   "selector.description.opencode": "Агент для программирования с открытым кодом",
   "selector.keywords.opencode": "anomalyco opencode cli свободное ПО",
   "selector.description.codex": "Программирование и автоматизация с Codex",

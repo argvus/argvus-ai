@@ -21,6 +21,8 @@
   "selector.no_matches": "Eşleşen ajan bulunamadı",
   "selector.keys": "↑ ↓ ← → Gezin   / Ara   Enter Başlat   Esc Kapat",
   "selector.count": "Sonuçlar: {count}",
+  "selector.agents.one": "{count} ajan",
+  "selector.agents.other": "{count} ajan",
   "selector.description.opencode": "Açık kaynak kodlama ajanı",
   "selector.keywords.opencode": "anomalyco opencode cli özgür yazılım",
   "selector.description.codex": "Codex ile kod yaz ve otomatikleştir",

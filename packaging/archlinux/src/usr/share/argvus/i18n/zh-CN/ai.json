@@ -21,6 +21,8 @@
   "selector.no_matches": "未找到匹配的代理",
   "selector.keys": "↑ ↓ ← → 导航   / 搜索   Enter 启动   Esc 关闭",
   "selector.count": "结果：{count}",
+  "selector.agents.one": "{count} 个代理",
+  "selector.agents.other": "{count} 个代理",
   "selector.description.opencode": "开源编程代理",
   "selector.keywords.opencode": "anomalyco opencode cli 自由软件",
   "selector.description.codex": "使用 Codex 编程和自动化",

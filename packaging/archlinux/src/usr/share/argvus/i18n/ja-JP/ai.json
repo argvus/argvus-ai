@@ -21,6 +21,8 @@
   "selector.no_matches": "一致するエージェントがありません",
   "selector.keys": "↑ ↓ ← → 移動   / 検索   Enter 起動   Esc 閉じる",
   "selector.count": "結果：{count}",
+  "selector.agents.one": "{count} 件のエージェント",
+  "selector.agents.other": "{count} 件のエージェント",
   "selector.description.opencode": "オープンソースのコーディングエージェント",
   "selector.keywords.opencode": "anomalyco opencode cli フリーソフトウェア",
   "selector.description.codex": "Codex で記述と自動化",

@@ -21,6 +21,8 @@
   "selector.no_matches": "کوئی مماثل ایجنٹ نہیں ملا",
   "selector.keys": "↑ ↓ ← → نیویگیشن   / تلاش   Enter چلائیں   Esc بند کریں",
   "selector.count": "نتائج: {count}",
+  "selector.agents.one": "ایجنٹس: {count}",
+  "selector.agents.other": "ایجنٹس: {count}",
   "selector.description.opencode": "اوپن سورس کوڈنگ ایجنٹ",
   "selector.keywords.opencode": "anomalyco opencode cli آزاد سافٹ ویئر",
   "selector.description.codex": "Codex سے کوڈنگ اور خودکاری",
