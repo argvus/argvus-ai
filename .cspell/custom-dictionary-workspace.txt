@@ -49,3 +49,4 @@ orbitbits
 ORBITBITS
 bubblewrap
 checkdepends
+ollama
