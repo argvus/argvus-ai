@@ -47,3 +47,5 @@ srcinfo
 mapfile
 orbitbits
 ORBITBITS
+bubblewrap
+checkdepends
