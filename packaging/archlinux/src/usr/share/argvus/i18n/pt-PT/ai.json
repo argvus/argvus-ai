@@ -4,7 +4,7 @@
   "terminal_error": "Não foi possível abrir o terminal ARGVUS",
   "empty": "Nenhum agente AI disponível na sessão gráfica PATH",
   "menu_error": "Não foi possível abrir o menu de agentes AI",
-  "usage": "Uso: menu argvus-ai . lista . status [--check] . lançamento AGENT . desinstalar [hermes .cursor .kimi]",
+  "usage": "Uso: argvus-ai menu | list | status [--check] | launch AGENTE | uninstall [hermes|cursor|kimi]",
   "unavailable": "Agente indisponível: {agent}.",
   "root_install": "Executar a instalação como usuário, sem sudo.",
   "footer.close": "Ctrl + e - Fechar",

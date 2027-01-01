@@ -1,6 +1,7 @@
 """Isolated launcher contracts: never start graphical applications or agents."""
 import os
 import json
+import re
 import shutil
 from pathlib import Path
 import subprocess
@@ -247,6 +248,35 @@ echo '/usr/bin/cp "$HOME/agent-template" "$HOME/.local/bin/claude"' > "$4" """)
         self.assertIn("--selector\nprompt\nclaude\n", (self.root / "log").read_text())
         self.assertFalse((self.root / "mise-log").exists())
         self.assertEqual(self.run_helper("status", "--check").returncode, 0)
+
+
+class Catalogs(unittest.TestCase):
+    """A machine translation once lost the markers and the command words."""
+
+    ROOT = HELPER.parents[1] / "share/argvus/i18n"
+
+    def test_translations_keep_keys_markers_and_commands(self):
+        source = json.loads((self.ROOT / "en-US/ai.json").read_text())
+        # Only the AGENT placeholder may be translated inside the command line.
+        before, after = source["usage"].split(": ", 1)[1].split("AGENT")
+        for path in sorted(self.ROOT.glob("*/ai.json")):
+            catalog = json.loads(path.read_text())
+            self.assertEqual(catalog.keys(), source.keys(), path)
+            for key, text in catalog.items():
+                with self.subTest(catalog=path.parent.name, key=key):
+                    self.assertEqual(
+                        sorted(re.findall(r"\{\w+\}", text)),
+                        sorted(re.findall(r"\{\w+\}", source[key])),
+                    )
+                    self.assertNotRegex(text, r"PH ?\d{2,}")
+            with self.subTest(catalog=path.parent.name, key="usage"):
+                self.assertIn(before, catalog["usage"])
+                self.assertTrue(catalog["usage"].endswith(after), catalog["usage"])
+            if path.parent.name != "en-US":
+                for key in ("uninstall_title", "confirm_uninstall", "cancel"):
+                    with self.subTest(catalog=path.parent.name, key=key):
+                        self.assertNotEqual(catalog[key], source[key])
+
 
 if __name__ == "__main__":
     unittest.main()
