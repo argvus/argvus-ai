@@ -17,6 +17,8 @@
     "AUTHORS.md",
     "TODO.txt",
     "cliff.toml",
-    "**/PKGBUILD*"
+    "**/PKGBUILD*",
+    "docs/!(en)/**",
+    "**/i18n/!(en-US)/**"
   ]
 }
